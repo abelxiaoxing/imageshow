@@ -1,7 +1,6 @@
 ﻿#ifndef MENU_H
 #define MENU_H
 #include <QWidget>
-#include "mainwindow.h"
 
 class MainWindow;
 namespace Ui {
@@ -14,6 +13,12 @@ class Menu : public QWidget
 public:
     explicit Menu(QWidget *parent = 0);
     ~Menu();
+
+    //主函数调用 将主窗口给到子窗口
+    void getWidget(MainWindow * pW)
+    {
+        wi = pW;
+    }
 
 public slots:
     void on_pushButton_luminance_gain_clicked();
@@ -54,7 +59,7 @@ private slots:
 
 private:
     Ui::Menu *ui;
-    MainWindow *m_parent;
+    MainWindow * wi;
 };
 
 #endif // MENU_H

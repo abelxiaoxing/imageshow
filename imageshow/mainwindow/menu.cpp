@@ -1,5 +1,4 @@
-﻿#include "menu.h"
-#include "mainwindow.h"
+﻿#include "mainwindow.h"
 #include "ui_menu.h"
 #include "menu.h"
 #include <QFileDialog>
@@ -14,8 +13,6 @@ Menu::Menu(QWidget *parent) :
     ui(new Ui::Menu)
 {
     ui->setupUi(this);
-    // 把传过来的父窗口类的指针强制类型转换
-    m_parent = static_cast<MainWindow*>(parent);
 }
 
 
@@ -24,24 +21,19 @@ Menu::~Menu()
     delete ui;
 }
 
-
 void Menu::on_pushButton_luminance_gain_clicked()
 {
-    ui->label_img->setPixmap(QPixmap::fromImage(image));
-    ui->label_img->resize(ui->label_img->pixmap()->size());
+    wi->on_doBrightness_triggered();
 }
-
-
 
 void Menu::on_pushButton_R_Gain_clicked()
 {
-
-    m_parent->on_doBrightness_triggered();
+    wi->on_do_R_Gain_triggered();
 }
 
 void Menu::on_pushButton_B_Gain_clicked()
 {
-
+    wi->on_do_B_Gain_triggered();
 }
 
 void Menu::on_pushButton_light_color_temperature_clicked()
@@ -51,7 +43,7 @@ void Menu::on_pushButton_light_color_temperature_clicked()
 
 void Menu::on_pushButton_sharpness_clicked()
 {
-
+    wi->on_doLaplace_triggered();
 }
 
 void Menu::on_pushButton_gamma_clicked()
@@ -116,5 +108,5 @@ void Menu::on_pushButton_factory_data_reset_clicked()
 
 void Menu::on_pushButton_device_information_clicked()
 {
-
+    wi->changeText(2);
 }

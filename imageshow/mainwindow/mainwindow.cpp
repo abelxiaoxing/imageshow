@@ -11,10 +11,11 @@ MainWindow::MainWindow(QWidget *parent) :
     ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
-
+    Menushow = new Menu();
+    Menushow->getWidget(this);
     QString filename = QFileDialog::getOpenFileName(this,
                                                     tr("Open Image"),
-                                                    "/home/chenxiaoxing/work/petalinux/Image/test.png",
+                                                    "~/work/petalinux/Image/test.png",
                                                     tr("Image Files (*.png *.jpg *.bmp)"));
     qDebug() << "filenames:" << filename;
     image=QImage(filename);
@@ -656,20 +657,7 @@ void MainWindow::on_doVertical_triggered()
     flag=true;
 }
 
-/**********************************************************************************
- *                                    锐化
- * ********************************************************************************/
-void MainWindow::on_doLaplace_triggered()
-{
-    QPixmap rightImage = rightPixmapItem->pixmap();
 
-    //效果处理 锐化 调用Algorithm::LaplaceSharpen()
-    QImage newImage = Algorithm::LaplaceSharpen(rightImage.toImage());
-
-    rightImage.convertFromImage(newImage);
-    updateRightImage(rightImage);
-    flag=true;
-}
 
 
 /**********************************************************************************
@@ -715,6 +703,78 @@ void MainWindow::on_doBrightness_triggered()
 
 }
 
+/**********************************************************************************
+ *                                    红色增益
+ * ********************************************************************************/
+
+void MainWindow::on_do_R_Gain_triggered()
+{
+    bool isOK;
+    int delta = QInputDialog::getInt(this,tr("红色增益"),"请输入参数(+/-)",0,-1000,1000,10,&isOK);
+    if (isOK)
+    {
+        if (delta != 100)
+        {
+            QPixmap rightImage = rightPixmapItem->pixmap();
+
+            //效果处理 调整红色增益 调用Algorithm::R_Gain()
+            QImage newImage = Algorithm::R_Gain(delta, rightImage.toImage());
+
+            rightImage.convertFromImage(newImage);
+            updateRightImage(rightImage);
+            flag=true;
+        }
+        else
+        {
+            return;
+        }
+    }
+}
+
+
+/**********************************************************************************
+ *                                    蓝色增益
+ * ********************************************************************************/
+
+void MainWindow::on_do_B_Gain_triggered()
+{
+    bool isOK;
+    int delta = QInputDialog::getInt(this,tr("蓝色增益"),"请输入参数(+/-)",0,-1000,1000,10,&isOK);
+    if (isOK)
+    {
+        if (delta != 100)
+        {
+            QPixmap rightImage = rightPixmapItem->pixmap();
+
+            //效果处理 调整蓝色增益 调用Algorithm::B_Gain()
+            QImage newImage = Algorithm::Cool(delta, rightImage.toImage());
+
+            rightImage.convertFromImage(newImage);
+            updateRightImage(rightImage);
+            flag=true;
+        }
+        else
+        {
+            return;
+        }
+    }
+
+}
+
+/**********************************************************************************
+ *                                    锐化
+ * ********************************************************************************/
+void MainWindow::on_doLaplace_triggered()
+{
+    QPixmap rightImage = rightPixmapItem->pixmap();
+
+    //效果处理 锐化 调用Algorithm::LaplaceSharpen()
+    QImage newImage = Algorithm::LaplaceSharpen(rightImage.toImage());
+
+    rightImage.convertFromImage(newImage);
+    updateRightImage(rightImage);
+    flag=true;
+}
 
 /**********************************************************************************
  *                                    关于
@@ -922,9 +982,30 @@ void MainWindow::on_do_adjust_right_triggered()
     ui->rightGraphicsView->scale(val,val);
 }
 
+//自定义函数 调用UI
+void MainWindow::changeText(int num)
+{
+    switch(num)
+    {
+        case 1:
+            ui->lineEdit->setText("我是第一名！");
+            break;
+        case 2:
+            ui->lineEdit->setText("我是第二名！");
+            break;
+        case 3:
+            ui->lineEdit->setText("我是第三名！");
+            break;
+        default:
+            break;
+    }
+}
+
 void MainWindow::on_pushButton_clicked()
 {
-    Menu *dlg_menu = new Menu();
-    dlg_menu->setWindowTitle("Menu");
-    dlg_menu->show();
+    // Menu *dlg_menu = new Menu();
+    // dlg_menu->setWindowTitle("Menu");
+    // dlg_menu->show();
+
+    Menushow->show();
 }

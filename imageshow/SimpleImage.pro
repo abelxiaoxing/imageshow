@@ -17,7 +17,7 @@ HEADERS += \
     dialog/aboutdialog.h \
     dialog/dialog_gaussblur.h \
     mainwindow/mainwindow.h    \
-    mainwindow/graphicsview.h   \
+file:///home/chenxiaoxing/work/petalinux/imageshow    mainwindow/graphicsview.h   \
     mainwindow/graphicsview.h   \
     mainwindow/menu.h \
     tools/algorithm.h \

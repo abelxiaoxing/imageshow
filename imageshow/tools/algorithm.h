@@ -1,4 +1,4 @@
-#ifndef TOOLS_H
+﻿#ifndef TOOLS_H
 #define TOOLS_H
 
 #include <QPainter>
@@ -9,6 +9,7 @@
 #include "gaussblur.h"
 //算法部分
 namespace  Algorithm {
+QImage R_Gain(int delta, QImage origin);
 QImage GreyScale(QImage origin);  //灰度处理
 QImage Warm(int delta, QImage origin);//暖色调
 QImage Cool(int delta, QImage origin);//冷色调

@@ -41,7 +41,11 @@ public:
     void createToolBar();
     void closeEvent(QCloseEvent *);
     void on_doBrightness_triggered();//调整亮度
-
+    void on_do_R_Gain_triggered();//调整红色增益
+    void on_do_B_Gain_triggered();//调整蓝色增益
+    void on_doLaplace_triggered();//拉普拉斯锐化
+    void changeText(int num);//调用UI函数
+    Menu * Menushow = NULL;//用来保存用户界面实例化对象地址
 
 private slots:
 
@@ -54,7 +58,6 @@ private slots:
     void on_doSave_As_triggered();//另存为
     void on_doExit_triggered(); //退出
     void on_doGrayscale_triggered(); //灰度图像
-//    void on_doBrightness_triggered();//调整亮度
     void on_doRestore_triggered();//恢复右边图像
     void on_doMovie_frame_triggered();//电影边框
     void on_doClassic_frame_triggered();//经典边框
@@ -64,11 +67,12 @@ private slots:
     void on_doSimple_triggered();//简单平滑
     void on_doGauss_triggered();//高斯平滑
     void on_doMeida_Filter_triggered();//中值滤波
+    // void on_doBrightness_triggered();//调整亮度
     void on_doZoom_triggered();         // 缩放
     void on_doHorizontal_triggered();//水平翻转
     void on_doVertical_triggered();//垂直翻转
     void on_doAbout_triggered(); // 关于
-    void on_doLaplace_triggered();  //锐化
+//    void on_doLaplace_triggered();  //锐化
     void on_doBinaryzation_triggered();//二值化
     void on_doContour_extraction_triggered();//轮廓提取
     void on_doDilate_triggered();//腐蚀

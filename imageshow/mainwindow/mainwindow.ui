@@ -14,11 +14,14 @@
    <string>ImageQt</string>
   </property>
   <property name="windowIcon">
-   <iconset>
+   <iconset resource="../res/ImageDir.qrc">
     <normaloff>:/img/SimpleImage.svg</normaloff>:/img/SimpleImage.svg</iconset>
   </property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QVBoxLayout" name="verticalLayout_2">
+    <item>
+     <widget class="QLineEdit" name="lineEdit"/>
+    </item>
     <item>
      <widget class="QPushButton" name="pushButton">
       <property name="text">
@@ -227,7 +230,7 @@
   </widget>
   <action name="doOpen">
    <property name="icon">
-    <iconset>
+    <iconset resource="../res/ImageDir.qrc">
      <normaloff>:/img/doOpen.svg</normaloff>:/img/doOpen.svg</iconset>
    </property>
    <property name="text">
@@ -242,7 +245,7 @@
   </action>
   <action name="doClose">
    <property name="icon">
-    <iconset>
+    <iconset resource="../res/ImageDir.qrc">
      <normaloff>:/img/doClose.svg</normaloff>:/img/doClose.svg</iconset>
    </property>
    <property name="text">
@@ -254,7 +257,7 @@
   </action>
   <action name="doSave">
    <property name="icon">
-    <iconset>
+    <iconset resource="../res/ImageDir.qrc">
      <normaloff>:/img/doSave.svg</normaloff>:/img/doSave.svg</iconset>
    </property>
    <property name="text">
@@ -266,7 +269,7 @@
   </action>
   <action name="doSave_As">
    <property name="icon">
-    <iconset>
+    <iconset resource="../res/ImageDir.qrc">
      <normaloff>:/img/doSave_As.svg</normaloff>:/img/doSave_As.svg</iconset>
    </property>
    <property name="text">
@@ -278,7 +281,7 @@
   </action>
   <action name="doExit">
    <property name="icon">
-    <iconset>
+    <iconset resource="../res/ImageDir.qrc">
      <normaloff>:/img/doExit.svg</normaloff>:/img/doExit.svg</iconset>
    </property>
    <property name="text">
@@ -290,7 +293,7 @@
   </action>
   <action name="doAbout">
    <property name="icon">
-    <iconset>
+    <iconset resource="../res/ImageDir.qrc">
      <normaloff>:/img/doAbout.svg</normaloff>:/img/doAbout.svg</iconset>
    </property>
    <property name="text">
@@ -302,7 +305,7 @@
   </action>
   <action name="doRestore">
    <property name="icon">
-    <iconset>
+    <iconset resource="../res/ImageDir.qrc">
      <normaloff>:/img/doRestore.svg</normaloff>:/img/doRestore.svg</iconset>
    </property>
    <property name="text">
@@ -314,7 +317,7 @@
   </action>
   <action name="doZoom">
    <property name="icon">
-    <iconset>
+    <iconset resource="../res/ImageDir.qrc">
      <normaloff>:/img/doZoom.svg</normaloff>:/img/doZoom.svg</iconset>
    </property>
    <property name="text">
@@ -326,7 +329,7 @@
   </action>
   <action name="doGrayscale">
    <property name="icon">
-    <iconset>
+    <iconset resource="../res/ImageDir.qrc">
      <normaloff>:/img/doGrayscale.svg</normaloff>:/img/doGrayscale.svg</iconset>
    </property>
    <property name="text">
@@ -335,7 +338,7 @@
   </action>
   <action name="doWarm">
    <property name="icon">
-    <iconset>
+    <iconset resource="../res/ImageDir.qrc">
      <normaloff>:/img/doWarm.svg</normaloff>:/img/doWarm.svg</iconset>
    </property>
    <property name="text">
@@ -344,7 +347,7 @@
   </action>
   <action name="doCool">
    <property name="icon">
-    <iconset>
+    <iconset resource="../res/ImageDir.qrc">
      <normaloff>:/img/doCool.svg</normaloff>:/img/doCool.svg</iconset>
    </property>
    <property name="text">
@@ -353,7 +356,7 @@
   </action>
   <action name="doMovie_frame">
    <property name="icon">
-    <iconset>
+    <iconset resource="../res/ImageDir.qrc">
      <normaloff>:/img/doMovie_frame.svg</normaloff>:/img/doMovie_frame.svg</iconset>
    </property>
    <property name="text">
@@ -362,7 +365,7 @@
   </action>
   <action name="doClassic_frame">
    <property name="icon">
-    <iconset>
+    <iconset resource="../res/ImageDir.qrc">
      <normaloff>:/img/doClassic_frame.svg</normaloff>:/img/doClassic_frame.svg</iconset>
    </property>
    <property name="text">
@@ -371,7 +374,7 @@
   </action>
   <action name="doFlower_frame">
    <property name="icon">
-    <iconset>
+    <iconset resource="../res/ImageDir.qrc">
      <normaloff>:/img/doFlower_frame.svg</normaloff>:/img/doFlower_frame.svg</iconset>
    </property>
    <property name="text">
@@ -380,7 +383,7 @@
   </action>
   <action name="doBrightness">
    <property name="icon">
-    <iconset>
+    <iconset resource="../res/ImageDir.qrc">
      <normaloff>:/img/doBrightness.svg</normaloff>:/img/doBrightness.svg</iconset>
    </property>
    <property name="text">
@@ -389,7 +392,7 @@
   </action>
   <action name="doHorizontal">
    <property name="icon">
-    <iconset>
+    <iconset resource="../res/ImageDir.qrc">
      <normaloff>:/img/doHorizontal.svg</normaloff>:/img/doHorizontal.svg</iconset>
    </property>
    <property name="text">
@@ -398,7 +401,7 @@
   </action>
   <action name="doVertical">
    <property name="icon">
-    <iconset>
+    <iconset resource="../res/ImageDir.qrc">
      <normaloff>:/img/doVertical.svg</normaloff>:/img/doVertical.svg</iconset>
    </property>
    <property name="text">
@@ -407,7 +410,7 @@
   </action>
   <action name="doSimple">
    <property name="icon">
-    <iconset>
+    <iconset resource="../res/ImageDir.qrc">
      <normaloff>:/img/doSimple.svg</normaloff>:/img/doSimple.svg</iconset>
    </property>
    <property name="text">
@@ -416,7 +419,7 @@
   </action>
   <action name="doGauss">
    <property name="icon">
-    <iconset>
+    <iconset resource="../res/ImageDir.qrc">
      <normaloff>:/img/doGauss.svg</normaloff>:/img/doGauss.svg</iconset>
    </property>
    <property name="text">
@@ -425,7 +428,7 @@
   </action>
   <action name="doMeida_Filter">
    <property name="icon">
-    <iconset>
+    <iconset resource="../res/ImageDir.qrc">
      <normaloff>:/img/doMeida_Filter.svg</normaloff>:/img/doMeida_Filter.svg</iconset>
    </property>
    <property name="text">
@@ -434,7 +437,7 @@
   </action>
   <action name="doLaplace">
    <property name="icon">
-    <iconset>
+    <iconset resource="../res/ImageDir.qrc">
      <normaloff>:/img/doLaplace.svg</normaloff>:/img/doLaplace.svg</iconset>
    </property>
    <property name="text">
@@ -443,7 +446,7 @@
   </action>
   <action name="doBinaryzation">
    <property name="icon">
-    <iconset>
+    <iconset resource="../res/ImageDir.qrc">
      <normaloff>:/img/doBinaryzation.svg</normaloff>:/img/doBinaryzation.svg</iconset>
    </property>
    <property name="text">
@@ -452,7 +455,7 @@
   </action>
   <action name="doContour_extraction">
    <property name="icon">
-    <iconset>
+    <iconset resource="../res/ImageDir.qrc">
      <normaloff>:/img/doContour_extraction.svg</normaloff>:/img/doContour_extraction.svg</iconset>
    </property>
    <property name="text">
@@ -461,7 +464,7 @@
   </action>
   <action name="doDilate">
    <property name="icon">
-    <iconset>
+    <iconset resource="../res/ImageDir.qrc">
      <normaloff>:/img/doDilate.svg</normaloff>:/img/doDilate.svg</iconset>
    </property>
    <property name="text">
@@ -470,7 +473,7 @@
   </action>
   <action name="doExpansion">
    <property name="icon">
-    <iconset>
+    <iconset resource="../res/ImageDir.qrc">
      <normaloff>:/img/doExpansion.svg</normaloff>:/img/doExpansion.svg</iconset>
    </property>
    <property name="text">
@@ -479,7 +482,7 @@
   </action>
   <action name="doOpening">
    <property name="icon">
-    <iconset>
+    <iconset resource="../res/ImageDir.qrc">
      <normaloff>:/img/doOpening.svg</normaloff>:/img/doOpening.svg</iconset>
    </property>
    <property name="text">
@@ -488,7 +491,7 @@
   </action>
   <action name="doClosing">
    <property name="icon">
-    <iconset>
+    <iconset resource="../res/ImageDir.qrc">
      <normaloff>:/img/doClosing.svg</normaloff>:/img/doClosing.svg</iconset>
    </property>
    <property name="text">
@@ -497,7 +500,7 @@
   </action>
   <action name="doRotate">
    <property name="icon">
-    <iconset>
+    <iconset resource="../res/ImageDir.qrc">
      <normaloff>:/img/doRotate.svg</normaloff>:/img/doRotate.svg</iconset>
    </property>
    <property name="text">
@@ -506,7 +509,7 @@
   </action>
   <action name="do_adjust">
    <property name="icon">
-    <iconset>
+    <iconset resource="../res/ImageDir.qrc">
      <normaloff>:/img/do_adjust.svg</normaloff>:/img/do_adjust.svg</iconset>
    </property>
    <property name="text">
@@ -518,7 +521,7 @@
   </action>
   <action name="do_adjust_left">
    <property name="icon">
-    <iconset>
+    <iconset resource="../res/ImageDir.qrc">
      <normaloff>:/img/do_adjust_left.svg</normaloff>:/img/do_adjust_left.svg</iconset>
    </property>
    <property name="text">
@@ -530,7 +533,7 @@
   </action>
   <action name="do_adjust_right">
    <property name="icon">
-    <iconset>
+    <iconset resource="../res/ImageDir.qrc">
      <normaloff>:/img/do_adjust_right.svg</normaloff>:/img/do_adjust_right.svg</iconset>
    </property>
    <property name="text">
@@ -542,7 +545,7 @@
   </action>
   <action name="doRotate_left">
    <property name="icon">
-    <iconset>
+    <iconset resource="../res/ImageDir.qrc">
      <normaloff>:/img/doRotate_left.svg</normaloff>:/img/doRotate_left.svg</iconset>
    </property>
    <property name="text">
@@ -557,7 +560,7 @@
   </action>
   <action name="doRotate_right">
    <property name="icon">
-    <iconset>
+    <iconset resource="../res/ImageDir.qrc">
      <normaloff>:/img/doRotate_right.svg</normaloff>:/img/doRotate_right.svg</iconset>
    </property>
    <property name="text">
@@ -579,6 +582,8 @@
    <header location="global">graphicsview.h</header>
   </customwidget>
  </customwidgets>
- <resources/>
+ <resources>
+  <include location="../res/ImageDir.qrc"/>
+ </resources>
  <connections/>
 </ui>

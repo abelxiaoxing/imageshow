@@ -8,6 +8,39 @@
  * https://blog.csdn.net/chen134225/article/details/80874367
  */
 
+/**********************************************************************************
+ *                                    红色增益
+ * ********************************************************************************/
+
+QImage Algorithm::R_Gain(int delta, QImage origin)
+{
+    QImage *newImage = new QImage(origin.width(), origin.height(),QImage::Format_ARGB32);
+
+    QColor oldColor;
+    int r, g, b;
+
+    for (int i=0; i<newImage->width(); ++i)
+    {
+        for (int j=0; j<newImage->height(); ++j)
+        {
+            oldColor = QColor(origin.pixel(i,j));
+
+            //增加黄色
+            r = oldColor.red() + delta;
+            g = oldColor.green() + delta;
+            b = oldColor.blue();
+
+            //保证在0到255之间
+            r = qBound(0, r, 255);
+            g = qBound(0, g, 255);
+
+            newImage->setPixel(i,j, qRgb(r,g,b));
+        }
+    }
+    return *newImage;
+}
+
+
 /*****************************************************************************
  *                            灰度处理
  * 计算公式:
