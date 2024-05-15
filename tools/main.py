@@ -45,7 +45,7 @@ def get_img_url(flag):
         return url
         
     if flag==2:
-        api_img_url = "https://www.lerogo.top/api/bingPicture/数组图输出bing.php"    #这里填写api
+        api_img_url = "https://abelxiaoxing.github.io/api/bingPicture/数组图输出bing.php"    #这里填写api
         r = requests.get(api_img_url)       
         return r.url
 
