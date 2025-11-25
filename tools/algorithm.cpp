@@ -14,14 +14,14 @@
 
 QImage Algorithm::R_Gain(int delta, QImage origin)
 {
-    QImage *newImage = new QImage(origin.width(), origin.height(),QImage::Format_ARGB32);
+    QImage newImage(origin.width(), origin.height(),QImage::Format_ARGB32);
 
     QColor oldColor;
     int r, g, b;
 
-    for (int i=0; i<newImage->width(); ++i)
+    for (int i=0; i<newImage.width(); ++i)
     {
-        for (int j=0; j<newImage->height(); ++j)
+        for (int j=0; j<newImage.height(); ++j)
         {
             oldColor = QColor(origin.pixel(i,j));
 
@@ -34,10 +34,10 @@ QImage Algorithm::R_Gain(int delta, QImage origin)
             r = qBound(0, r, 255);
             g = qBound(0, g, 255);
 
-            newImage->setPixel(i,j, qRgb(r,g,b));
+            newImage.setPixel(i,j, qRgb(r,g,b));
         }
     }
-    return *newImage;
+    return newImage;
 }
 
 
@@ -50,21 +50,21 @@ QImage Algorithm::R_Gain(int delta, QImage origin)
 QImage Algorithm::GreyScale(QImage origin)
 {
     //以原图的大小生成一张图片
-    QImage *newImage = new QImage(origin.width(), origin.height(),QImage::Format_ARGB32);
+    QImage newImage(origin.width(), origin.height(),QImage::Format_ARGB32);
 
     QColor oldColor;
 
-    for (int i=0; i<newImage->width(); ++i) {
-        for (int j=0; j<newImage->height(); ++j) {
+    for (int i=0; i<newImage.width(); ++i) {
+        for (int j=0; j<newImage.height(); ++j) {
             //读取原图片的Rgb
             oldColor = QColor(origin.pixel(i,j));
             //计算公式
             int x = (oldColor.red()*299+oldColor.green()*587+oldColor.blue()*114)/1000;
             //设置新图片的Rgb
-            newImage->setPixel(i,j,qRgb(x,x,x));
+            newImage.setPixel(i,j,qRgb(x,x,x));
         }
     }
-    return *newImage;
+    return newImage;
 }
 
 /*****************************************************************************
@@ -75,14 +75,14 @@ QImage Algorithm::GreyScale(QImage origin)
  * **************************************************************************/
 QImage Algorithm::Warm(int delta, QImage origin)
 {
-    QImage *newImage = new QImage(origin.width(), origin.height(),QImage::Format_ARGB32);
+    QImage newImage(origin.width(), origin.height(),QImage::Format_ARGB32);
 
     QColor oldColor;
     int r, g, b;
 
-    for (int i=0; i<newImage->width(); ++i)
+    for (int i=0; i<newImage.width(); ++i)
     {
-        for (int j=0; j<newImage->height(); ++j)
+        for (int j=0; j<newImage.height(); ++j)
         {
             oldColor = QColor(origin.pixel(i,j));
 
@@ -95,10 +95,10 @@ QImage Algorithm::Warm(int delta, QImage origin)
             r = qBound(0, r, 255);
             g = qBound(0, g, 255);
 
-            newImage->setPixel(i,j, qRgb(r,g,b));
+            newImage.setPixel(i,j, qRgb(r,g,b));
         }
     }
-    return *newImage;
+    return newImage;
 }
 
 /*****************************************************************************
@@ -107,15 +107,14 @@ QImage Algorithm::Warm(int delta, QImage origin)
  * **************************************************************************/
 QImage Algorithm::Cool(int delta, QImage origin)
 {
-    QImage *newImage = new QImage(origin.width(), origin.height(),
-                                  QImage::Format_ARGB32);
+    QImage newImage(origin.width(), origin.height(),QImage::Format_ARGB32);
 
     QColor oldColor;
     int r, g, b;
 
-    for (int  i=0; i<newImage->width(); ++i)
+    for (int  i=0; i<newImage.width(); ++i)
     {
-        for (int j=0; j<newImage->height(); ++j)
+        for (int j=0; j<newImage.height(); ++j)
         {
             oldColor = QColor(origin.pixel(i,j));
 
@@ -125,10 +124,10 @@ QImage Algorithm::Cool(int delta, QImage origin)
 
             b = qBound(0, r, 255);
 
-            newImage->setPixel(i,j, qRgb(r,g,b));
+            newImage.setPixel(i,j, qRgb(r,g,b));
         }
     }
-    return *newImage;
+    return newImage;
 }
 
 
@@ -139,14 +138,14 @@ QImage Algorithm::Cool(int delta, QImage origin)
  * **************************************************************************/
 QImage Algorithm::Brightness(int delta, QImage origin)
 {
-    QImage *newImage = new QImage(origin.width(), origin.height(),QImage::Format_ARGB32);
+    QImage newImage(origin.width(), origin.height(),QImage::Format_ARGB32);
 
     QColor oldColor;
     int r, g, b;
 
-    for (int i=0; i<newImage->width(); ++i)
+    for (int i=0; i<newImage.width(); ++i)
     {
-        for (int j=0; j<newImage->height(); ++j)
+        for (int j=0; j<newImage.height(); ++j)
         {
             oldColor = QColor(origin.pixel(i,j));
 
@@ -158,10 +157,10 @@ QImage Algorithm::Brightness(int delta, QImage origin)
             g = qBound(0, g, 255);
             b = qBound(0, b, 255);
 
-            newImage->setPixel(i,j, qRgb(r,g,b));
+            newImage.setPixel(i,j, qRgb(r,g,b));
         }
     }
-    return *newImage;
+    return newImage;
 }
 
 /*****************************************************************************
@@ -171,13 +170,13 @@ QImage Algorithm::Brightness(int delta, QImage origin)
  * **************************************************************************/
 QImage Algorithm::Horizontal(const QImage &origin)
 {
-    QImage *newImage = new QImage(QSize(origin.width(), origin.height()),QImage::Format_ARGB32);
+    QImage newImage(QSize(origin.width(), origin.height()),QImage::Format_ARGB32);
 
     QColor tmpColor;
     int r, g, b;
-    for (int i=0; i<newImage->width(); ++i)
+    for (int i=0; i<newImage.width(); ++i)
     {
-        for (int j=0; j<newImage->height(); ++j)
+        for (int j=0; j<newImage.height(); ++j)
         {
             tmpColor = QColor(origin.pixel(i, j));
 
@@ -186,10 +185,10 @@ QImage Algorithm::Horizontal(const QImage &origin)
             b = tmpColor.blue();
 
             //左右置换
-            newImage->setPixel(newImage->width()-i-1,j, qRgb(r,g,b));
+            newImage.setPixel(newImage.width()-i-1,j, qRgb(r,g,b));
         }
     }
-    return *newImage;
+    return newImage;
 }
 
 /*****************************************************************************
@@ -198,23 +197,22 @@ QImage Algorithm::Horizontal(const QImage &origin)
  * **************************************************************************/
 QImage Algorithm::Vertical(const QImage &origin)
 {
-    QImage *newImage = new QImage(QSize(origin.width(), origin.height()),
-                                  QImage::Format_ARGB32);
+    QImage newImage(QSize(origin.width(), origin.height()),QImage::Format_ARGB32);
     QColor tmpColor;
     int r, g, b;
-    for (int i=0; i<newImage->width(); ++i)
+    for (int i=0; i<newImage.width(); ++i)
     {
-        for (int j=0; j<newImage->height(); ++j)
+        for (int j=0; j<newImage.height(); ++j)
         {
             tmpColor = QColor(origin.pixel(i, j));
             r = tmpColor.red();
             g = tmpColor.green();
             b = tmpColor.blue();
 
-            newImage->setPixel(i, newImage->height()-j-1, qRgb(r,g,b));
+            newImage.setPixel(i, newImage.height()-j-1, qRgb(r,g,b));
         }
     }
-    return *newImage;
+    return newImage;
 }
 
 
@@ -226,18 +224,18 @@ QImage Algorithm::Vertical(const QImage &origin)
  * **************************************************************************/
 QImage Algorithm::DrawFrame(QImage origin, QImage &frame)
 {
-    QImage *newImage = new QImage(origin);
+    QImage newImage(origin);
     QPainter painter;
 
     //设置边框和原图片一样大小
     QImage tmpFrame = frame.scaled(QSize(origin.width(), origin.height()));
 
-    painter.begin(newImage);
+    painter.begin(&newImage);
     //自带处理函数
     painter.drawImage(0, 0, tmpFrame);
     painter.end();
 
-    return *newImage;
+    return newImage;
 }
 
 /*****************************************************************************
@@ -255,7 +253,7 @@ QImage Algorithm::DrawFrame(QImage origin, QImage &frame)
  * **************************************************************************/
 QImage Algorithm::SimpleSmooth(const QImage &origin)
 {
-    QImage *newImage = new QImage(origin);
+    QImage newImage(origin);
 
     int kernel[5][5] = {
         {0,0,1,0,0},
@@ -270,9 +268,9 @@ QImage Algorithm::SimpleSmooth(const QImage &origin)
     QColor color;
 
     //起始点第3个像素点 结束点是倒数第3个像素点
-    for(int x=startKernel; x<newImage->width()-startKernel; ++x)
+    for(int x=startKernel; x<newImage.width()-startKernel; ++x)
     {
-        for (int y=startKernel; y<newImage->height()-startKernel; ++y)
+        for (int y=startKernel; y<newImage.height()-startKernel; ++y)
         {
             r = g = b = 0;
             for (int i=-startKernel; i<=startKernel; ++i)
@@ -289,11 +287,11 @@ QImage Algorithm::SimpleSmooth(const QImage &origin)
             g = qBound(0, g/sumKernel, 255);
             b = qBound(0, b/sumKernel, 255);
 
-            newImage->setPixel(x,y,qRgb(r,g,b));
+            newImage.setPixel(x,y,qRgb(r,g,b));
 
         }
     }
-    return *newImage;
+    return newImage;
 }
 
 
@@ -322,7 +320,11 @@ QImage Algorithm::MeidaFilter(const QImage &origin, int filterRadius)
     //
     QImage destImage(reinterpret_cast<uchar*>(resImageBits), imageWidth, imageHeight, origin.format());
 
-    return destImage;
+    // QImage不会接管内存所有权，需要复制图像数据
+    QImage result = destImage.copy();
+    delete[] resImageBits;  // 释放内存
+
+    return result;
 }
 
 

@@ -13,6 +13,10 @@ GaussBlur::GaussBlur(int r, double s):Radius(r),Sigma(s)
 }
 GaussBlur::~GaussBlur()
 {
+    if (gs_matrix != nullptr) {
+        delete[] gs_matrix;
+        gs_matrix = nullptr;
+    }
 }
 //用于计算权重
 double GaussBlur::GaussFormula(double x)

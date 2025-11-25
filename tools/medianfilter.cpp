@@ -66,6 +66,8 @@ void MedianFilter::getResPixelValue(IndexPair &p)
     std::sort(window,window+area);
 
     desImage[(p.i - radius) * oldWidth + (p.j - radius)] = window[area/2];
+
+    delete[] window;  // 释放内存
 }
 
 //原图像 目标图像 高度 宽度 半径

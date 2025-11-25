@@ -914,7 +914,7 @@ void MainWindow::on_doRotate_triggered()
         if (LocalValue != 0)
         {
             QPixmap rightImage = rightPixmapItem->pixmap();
-            QImage *imgRotate = new QImage;
+            QImage imgRotate;
 #if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
             QTransform matrix;
 #else
@@ -925,9 +925,9 @@ void MainWindow::on_doRotate_triggered()
 #endif
 #endif
             matrix.rotate(LocalValue);
-            *imgRotate = rightImage.toImage().transformed(matrix);
+            imgRotate = rightImage.toImage().transformed(matrix);
             QPixmap newPixmap;
-            newPixmap = QPixmap::fromImage(*imgRotate);
+            newPixmap = QPixmap::fromImage(imgRotate);
             updateRightImage(newPixmap);
             flag=true;
         }
@@ -941,16 +941,16 @@ void MainWindow::on_doRotate_triggered()
 void MainWindow::on_doRotate_left_triggered()
 {
     QPixmap rightImage = rightPixmapItem->pixmap();
-    QImage *imgRotate = new QImage;
+    QImage imgRotate;
 #if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
     QTransform matrix;
 #else
     QMatrix matrix;
 #endif
     matrix.rotate(-90);
-    *imgRotate = rightImage.toImage().transformed(matrix);
+    imgRotate = rightImage.toImage().transformed(matrix);
     QPixmap newPixmap;
-    newPixmap = QPixmap::fromImage(*imgRotate);
+    newPixmap = QPixmap::fromImage(imgRotate);
     updateRightImage(newPixmap);
     flag=true;
 }
@@ -958,16 +958,16 @@ void MainWindow::on_doRotate_left_triggered()
 void MainWindow::on_doRotate_right_triggered()
 {
     QPixmap rightImage = rightPixmapItem->pixmap();
-    QImage *imgRotate = new QImage;
+    QImage imgRotate;
 #if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
     QTransform matrix;
 #else
     QMatrix matrix;
 #endif
     matrix.rotate(90);
-    *imgRotate = rightImage.toImage().transformed(matrix);
+    imgRotate = rightImage.toImage().transformed(matrix);
     QPixmap newPixmap;
-    newPixmap = QPixmap::fromImage(*imgRotate);
+    newPixmap = QPixmap::fromImage(imgRotate);
     updateRightImage(newPixmap);
     flag=true;
 }
