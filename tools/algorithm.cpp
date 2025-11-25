@@ -33,6 +33,7 @@ QImage Algorithm::R_Gain(int delta, QImage origin)
             //保证在0到255之间
             r = qBound(0, r, 255);
             g = qBound(0, g, 255);
+            b = qBound(0, b, 255);
 
             newImage.setPixel(i,j, qRgb(r,g,b));
         }
@@ -94,6 +95,7 @@ QImage Algorithm::Warm(int delta, QImage origin)
             //保证在0到255之间
             r = qBound(0, r, 255);
             g = qBound(0, g, 255);
+            b = qBound(0, b, 255);
 
             newImage.setPixel(i,j, qRgb(r,g,b));
         }
@@ -122,7 +124,7 @@ QImage Algorithm::Cool(int delta, QImage origin)
             g = oldColor.green();
             b = oldColor.blue() + delta;
 
-            b = qBound(0, r, 255);
+            b = qBound(0, b, 255);
 
             newImage.setPixel(i,j, qRgb(r,g,b));
         }
