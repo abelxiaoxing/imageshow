@@ -3,6 +3,7 @@
 #include <QDebug>
 #include <QGraphicsPixmapItem>
 #include "menu.h"
+#include <QTransform>
 
 QImage image;
 //初始化
@@ -887,7 +888,15 @@ void MainWindow::on_doRotate_triggered()
         {
             QPixmap rightImage = rightPixmapItem->pixmap();
             QImage *imgRotate = new QImage;
-            QMatrix matrix;
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+            QTransform matrix;
+#else
+        #if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+    QTransform matrix;
+#else
+    QMatrix matrix;
+#endif
+#endif
             matrix.rotate(LocalValue);
             *imgRotate = rightImage.toImage().transformed(matrix);
             QPixmap newPixmap;
@@ -906,7 +915,11 @@ void MainWindow::on_doRotate_left_triggered()
 {
     QPixmap rightImage = rightPixmapItem->pixmap();
     QImage *imgRotate = new QImage;
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+    QTransform matrix;
+#else
     QMatrix matrix;
+#endif
     matrix.rotate(-90);
     *imgRotate = rightImage.toImage().transformed(matrix);
     QPixmap newPixmap;
@@ -919,7 +932,11 @@ void MainWindow::on_doRotate_right_triggered()
 {
     QPixmap rightImage = rightPixmapItem->pixmap();
     QImage *imgRotate = new QImage;
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+    QTransform matrix;
+#else
     QMatrix matrix;
+#endif
     matrix.rotate(90);
     *imgRotate = rightImage.toImage().transformed(matrix);
     QPixmap newPixmap;

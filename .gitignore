@@ -1,0 +1,6 @@
+build/
+.bmad/
+.claude/
+docs/
+*CLAUDE.md
+

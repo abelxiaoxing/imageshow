@@ -13,7 +13,11 @@ GraphicsView::~GraphicsView()
 //使得鼠标能够实现放大缩小
 void GraphicsView::wheelEvent(QWheelEvent *e)
 {
-    int distance = e->delta()/66;
+#if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
+    int distance = e->angleDelta().y()/120;
+#else
+    int distance = e->delta()/120;
+#endif
     double val;
 
     if (distance != 0)
