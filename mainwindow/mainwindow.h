@@ -12,6 +12,7 @@
 #include <QDebug>
 #include <QStandardPaths>
 #include <QTranslator>
+#include <QSettings>
 #include "graphicsview.h"
 #include "../dialog/dialog_gaussblur.h"
 #include "../dialog/aboutdialog.h"
@@ -109,6 +110,11 @@ private:
     bool flag;
     //用于获取桌面位置
     QString getUserPath();
+
+    //记住上次打开的目录
+    QString lastOpenedDir;
+    void loadSettings();
+    void saveSettings();
 };
 
 #endif // MAINWINDOW_H

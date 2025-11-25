@@ -14,13 +14,12 @@ MainWindow::MainWindow(QWidget *parent) :
     ui->setupUi(this);
     Menushow = new Menu();
     Menushow->getWidget(this);
-    QString filename = QFileDialog::getOpenFileName(this,
-                                                    tr("Open Image"),
-                                                    "~/work/petalinux/Image/test.png",
-                                                    tr("Image Files (*.png *.jpg *.bmp)"));
-    qDebug() << "filenames:" << filename;
-    image=QImage(filename);
-    qDebug()<<"image:"<<image;
+
+    // 加载用户设置（包括上次打开的目录）
+    loadSettings();
+
+    // 初始化空图像
+    image = QImage();
 
 
     //初始化
@@ -29,6 +28,9 @@ MainWindow::MainWindow(QWidget *parent) :
 
     rightScene = new QGraphicsScene;
     rightPixmapItem = new QGraphicsPixmapItem();
+
+    //设置初始状态 - 无图像加载
+    setActionStatus(false);
 
     //初始化
     Pixel = new QLabel;
@@ -48,7 +50,6 @@ MainWindow::MainWindow(QWidget *parent) :
     ui->statusBar->addPermanentWidget(Pixel);
 
     createToolBar();
-    setActionStatus(false);
     setWindowTitle("Simple Image");
 
 }
@@ -193,19 +194,22 @@ void MainWindow::on_doOpen_triggered()
             return;
         }
     }
-    /*
-     *TODO:第一次打开桌面选择,第二次打开上次目录
-     */
-    if(ConstImage==""){
-        ConstImage=getUserPath();
-    }
-    QString imagePath = QFileDialog::getOpenFileName(this, tr("Open image"), ConstImage,
+
+    // 使用记住的上次打开的目录
+    QString imagePath = QFileDialog::getOpenFileName(this, tr("Open image"), lastOpenedDir,
                                                      tr("All Images (*.bpm *.jpg *.jpeg *.png *.tif *.pcx *.tga *.svg *.ico);;"
                                                         "All Files (*);;"
                                                         "Image BPM (*.bpm);;"
                                                         "Image JPG (*.jpg);;"
                                                         "Image JPEG (*.jpeg);;"
                                                         "Image PNG (*.png);;"));
+
+    // 记住这次打开的目录
+    if (!imagePath.isEmpty()) {
+        lastOpenedDir = QFileInfo(imagePath).absolutePath();
+        saveSettings();
+    }
+
     ConstImage=imagePath;
     //如果这个目录存在
     if (!imagePath.isEmpty())//首先地址
@@ -794,6 +798,29 @@ QString MainWindow::getUserPath()
 {
     QString userPath = QStandardPaths::writableLocation(QStandardPaths::DesktopLocation);
     return userPath;
+}
+
+/******************************************************************************
+ *                              加载用户设置
+ *****************************************************************************/
+void MainWindow::loadSettings()
+{
+    QSettings settings("SimpleImage", "Settings");
+    lastOpenedDir = settings.value("LastOpenedDir").toString();
+
+    // 如果设置为空或是首次启动，使用系统图片目录
+    if (lastOpenedDir.isEmpty()) {
+        lastOpenedDir = QStandardPaths::writableLocation(QStandardPaths::PicturesLocation);
+    }
+}
+
+/******************************************************************************
+ *                              保存用户设置
+ *****************************************************************************/
+void MainWindow::saveSettings()
+{
+    QSettings settings("SimpleImage", "Settings");
+    settings.setValue("LastOpenedDir", lastOpenedDir);
 }
 
 /**********************************************************************************
