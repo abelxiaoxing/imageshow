@@ -2,6 +2,8 @@
 #define SI_GRAPHICSVIEW_H
 
 #include <QGraphicsView>
+#include <QGraphicsScene>
+#include <QGraphicsPixmapItem>
 #include <QWheelEvent>
 #include <QMouseEvent>
 #include <QScrollBar>
@@ -25,14 +27,14 @@ public:
     void setSyncView(GraphicsView* syncView);
 
 signals:
-    // 缩放同步信号 - 发送变换矩阵而不是缩放因子
-    void viewScaled(const QTransform& transform);
+    // 缩放同步信号 - 发送变换矩阵和鼠标位置
+    void viewScaled(const QTransform& transform, const QPoint& mousePos);
     // 拖动同步信号
     void viewDragged(int dx, int dy);
 
 public slots:
-    // 同步缩放槽函数 - 接收变换矩阵
-    void syncScale(const QTransform& transform);
+    // 同步缩放槽函数 - 接收变换矩阵和鼠标位置
+    void syncScale(const QTransform& transform, const QPoint& mousePos);
     // 同步拖动槽函数
     void syncDrag(int dx, int dy);
 
