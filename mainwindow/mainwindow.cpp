@@ -111,20 +111,41 @@ void MainWindow::createToolBar()
 //关闭窗口时
 MainWindow::~MainWindow()
 {
-
-
-    delete ui;
-
-    if (leftScene)
+    // 释放菜单对象
+    if (Menushow)
     {
-        delete leftScene;
-        leftScene = nullptr;
+        delete Menushow;
+        Menushow = nullptr;
     }
 
+    // 释放文件信息对象
+    if (info)
+    {
+        delete info;
+        info = nullptr;
+    }
+
+    // 释放UI界面
+    delete ui;
+
+    // 释放标签对象
     if (size)
     {
         delete size;
         size = nullptr;
+    }
+
+    if (Pixel)
+    {
+        delete Pixel;
+        Pixel = nullptr;
+    }
+
+    // 释放场景对象
+    if (leftScene)
+    {
+        delete leftScene;
+        leftScene = nullptr;
     }
 
     if (rightScene)
@@ -214,11 +235,25 @@ void MainWindow::on_doOpen_triggered()
     //如果这个目录存在
     if (!imagePath.isEmpty())//首先地址
     {
-        QFile file(imagePath);
-        //指定打开文件模式
-        if (!file.open(QIODevice::ReadOnly)) {
+        try {
+            QFile file(imagePath);
+            //指定打开文件模式
+            if (!file.open(QIODevice::ReadOnly)) {
+                QMessageBox::critical(this, tr(SI_WINDOW_ERROR),
+                                      tr("不能打开这个文件！\n错误：%1").arg(file.errorString()));
+                return;
+            }
+
+            // 验证文件是否可读且有内容
+            if (file.size() == 0) {
+                QMessageBox::warning(this, tr(SI_WINDOW_ERROR),
+                                     tr("选择的文件为空文件！"));
+                return;
+            }
+
+        } catch (const std::exception& e) {
             QMessageBox::critical(this, tr(SI_WINDOW_ERROR),
-                                  tr("不能打开这个文件！"));
+                                  tr("文件操作异常：%1").arg(e.what()));
             return;
         }
 
@@ -226,6 +261,9 @@ void MainWindow::on_doOpen_triggered()
         cleanImage();
 
         // 更新图片信息
+        if (info) {
+            delete info;
+        }
         info = new QFileInfo(imagePath);
 
         //左框显示图片
@@ -293,14 +331,15 @@ void MainWindow::cleanImage()
     if (size)
     {
         delete size;
-        size = new QLabel;
-        ui->statusBar->addPermanentWidget(size);
     }
+    size = new QLabel;
+    ui->statusBar->addPermanentWidget(size);
+
     if(Pixel){
         delete Pixel;
-        Pixel = new QLabel;
-        ui->statusBar->addPermanentWidget(Pixel);
     }
+    Pixel = new QLabel;
+    ui->statusBar->addPermanentWidget(Pixel);
     //还原标题
     this->setWindowTitle(SI_WINDOW_TITLE);
 
@@ -325,16 +364,20 @@ void MainWindow::on_doSave_triggered()
     if (size)
     {
         delete size;
-        size = new QLabel;
-        ui->statusBar->addPermanentWidget(size);
     }
+    size = new QLabel;
+    ui->statusBar->addPermanentWidget(size);
+
     if(Pixel){
         delete Pixel;
-        Pixel = new QLabel;
-        ui->statusBar->addPermanentWidget(Pixel);
     }
+    Pixel = new QLabel;
+    ui->statusBar->addPermanentWidget(Pixel);
 
     //重新获取图片信息
+    if (info) {
+        delete info;
+    }
     info = new QFileInfo(ConstImage);
 
     //左框重新显示图片
@@ -379,13 +422,27 @@ void MainWindow::on_doSave_As_triggered()
 
     //检测是否能够保存 逻辑同打开
     if (!newPath.isEmpty()) {
-        QFile file(newPath);
-        if (!file.open(QIODevice::WriteOnly)) {
-            QMessageBox::critical(this, tr(SI_WINDOW_ERROR), tr("不能保存这个文件！"));
+        try {
+            QFile file(newPath);
+            if (!file.open(QIODevice::WriteOnly)) {
+                QMessageBox::critical(this, tr(SI_WINDOW_ERROR),
+                                      tr("不能保存这个文件！\n错误：%1").arg(file.errorString()));
+                return;
+            }
+
+            // 验证保存操作是否成功
+            if (!rightPixmapItem->pixmap().save(newPath)) {
+                QMessageBox::critical(this, tr(SI_WINDOW_ERROR),
+                                      tr("保存图像失败！请检查文件路径和权限。"));
+                return;
+            }
+            flag=false;
+
+        } catch (const std::exception& e) {
+            QMessageBox::critical(this, tr(SI_WINDOW_ERROR),
+                                  tr("保存文件时发生异常：%1").arg(e.what()));
             return;
         }
-        rightPixmapItem->pixmap().save(newPath);
-        flag=false;
     }
 }
 
@@ -558,17 +615,23 @@ void MainWindow::on_doGauss_triggered()
 {
     //输入框
     GaussianBlurDialog dialog;
-    //信号处理
-    connect(&dialog, SIGNAL(sendData(int, double)), this,
-            SLOT(receiveGaussValue(int, double)));
+
+    //信号处理 - 使用Qt::UniqueConnection防止重复连接
+    bool connected = connect(&dialog, SIGNAL(sendData(int, double)), this,
+                            SLOT(receiveGaussValue(int, double)), Qt::UniqueConnection);
+
+    if (!connected) {
+        qDebug() << "警告：高斯模糊信号槽连接失败或已存在";
+    }
+
     //阻塞对话框
     dialog.exec();
 }
 //高斯处理
 void MainWindow::receiveGaussValue(int radius, double sigma)
 {
-    //new对象
-    GaussBlur *blur = new GaussBlur(radius, sigma);
+    //使用智能指针管理对象生命周期
+    std::unique_ptr<GaussBlur> blur(new GaussBlur(radius, sigma));
 
     QPixmap rightImage = rightPixmapItem->pixmap();
 

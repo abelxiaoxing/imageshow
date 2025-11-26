@@ -7,11 +7,11 @@ AboutDialog::AboutDialog(QWidget* parent) :
     ui(new Ui::AboutDialog)
 {
     ui->setupUi(this);
-    //设置图片
-    QPixmap* pixmap = new QPixmap(":/img/SimpleImage.svg");
-    pixmap->scaled(ui->label_Pic->size(), Qt::KeepAspectRatio);
+    //设置图片 - 使用栈对象避免内存泄漏
+    QPixmap pixmap(":/img/SimpleImage.svg");
+    pixmap = pixmap.scaled(ui->label_Pic->size(), Qt::KeepAspectRatio);
     ui->label_Pic->setScaledContents(true);
-    ui->label_Pic->setPixmap(*pixmap);
+    ui->label_Pic->setPixmap(pixmap);
     //设置字
     QFont font("Microsoft YaHei", 16, 75);
     ui->label_Text->setText("Simple Image");

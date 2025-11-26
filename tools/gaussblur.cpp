@@ -1,5 +1,7 @@
 #include "gaussblur.h"
 #include <math.h>
+#include <stdexcept>  // 异常处理
+#include <string>     // 字符串处理
 
 /*
  * 算法参考:
@@ -8,51 +10,79 @@
 
 GaussBlur::GaussBlur(int r, double s):Radius(r),Sigma(s)
 {
-    gs_matrix=nullptr;
     GetMatrix();
 }
 GaussBlur::~GaussBlur()
 {
-    if (gs_matrix != nullptr) {
-        delete[] gs_matrix;
-        gs_matrix = nullptr;
-    }
+    // 智能指针自动管理内存，无需手动delete
 }
 //用于计算权重
 double GaussBlur::GaussFormula(double x)
 {
     // 一维高斯公式
-    //1/σ√(2PI)*exp((-x^2)/2σ^2)
-    return (1 / sqrt(2*(M_PI)*pow(Sigma,2))) *exp(-pow(x,2)/(2*pow(Sigma,2)));
+    //1/(σ√(2PI))*exp((-x^2)/2σ^2)
+    const double sigmaSquared = Sigma * Sigma;
+    const double coefficient = 1.0 / (Sigma * sqrt(2.0 * M_PI));
+    const double exponent = -(x * x) / (2.0 * sigmaSquared);
+    return coefficient * exp(exponent);
 }
 //返回像素位置，避免数组下标越界
 int GaussBlur::GetIndex(int x, int length)
 {
-    if (x < 0)
+    // 镜像边界处理（高斯模糊的最佳边界处理方式）
+    if (x < 0) {
+        // 负坐标镜像到正坐标
         return -x - 1;
-    else if(x >= length)
-        return 2*length - x - 1;
+    }
+    else if (x >= length) {
+        // 超出边界的坐标镜像回内部
+        return 2 * length - x - 1;
+    }
     return x;
 }
 
 void GaussBlur::GetMatrix()
 {
-    //矩阵大小
-    this->matrixSize =((2*Radius + 1));
-    this->halfMatrixSize = matrixSize / 2;
-    int x = -halfMatrixSize;
-    //建立数组
-    gs_matrix=new float [unsigned(matrixSize)];
-    //存放sum
-    float sum=0.0;
-    //对每一个点计算权重
-    for(int i=0;i<matrixSize;++i){
-        gs_matrix[i]=static_cast<float>(GaussFormula(x++));
-        sum+=gs_matrix[i];
+    // 参数验证
+    if (Radius < 0 || Sigma <= 0.0) {
+        throw std::invalid_argument("Invalid GaussBlur parameters: Radius must be >= 0 and Sigma must be > 0");
     }
-    //除以sum得到最后的矩阵
-    for(int i=0;i<matrixSize;++i){
-        gs_matrix[i]/=sum;
+
+    // 矩阵大小
+    this->matrixSize = (2 * Radius + 1);
+    this->halfMatrixSize = matrixSize / 2;
+
+    // 大小验证
+    if (matrixSize > 1000) {  // 防止过大的矩阵
+        throw std::out_of_range("Matrix size too large: " + std::to_string(matrixSize));
+    }
+
+    int x = -halfMatrixSize;
+
+    // 使用智能指针分配内存
+    try {
+        gs_matrix = std::make_unique<float[]>(matrixSize);
+    } catch (const std::bad_alloc& e) {
+        throw std::runtime_error("Failed to allocate memory for Gauss matrix: " + std::string(e.what()));
+    }
+
+    // 存放sum
+    float sum = 0.0f;
+
+    // 对每一个点计算权重
+    for (int i = 0; i < matrixSize; ++i) {
+        gs_matrix[i] = static_cast<float>(GaussFormula(x++));
+        sum += gs_matrix[i];
+    }
+
+    // 验证sum不为零，避免除零错误
+    if (sum <= 0.0f) {
+        throw std::runtime_error("Invalid Gauss matrix: sum of weights is zero");
+    }
+
+    // 除以sum得到最后的矩阵（归一化）
+    for (int i = 0; i < matrixSize; ++i) {
+        gs_matrix[i] /= sum;
     }
 }
 
