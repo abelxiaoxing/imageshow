@@ -1095,8 +1095,8 @@ void MainWindow::on_do_adjust_right_triggered()
     int max_height = ui->rightGraphicsView->height();
     int max_width = ui->rightGraphicsView->width();
 
-    //计算
-    int pic_size = qMin(width,height);
+    //计算 - 修复：使用qMax(width,height)与左侧视图保持一致
+    int pic_size = qMax(width,height);
     int max_size = qMin(max_width,max_height)-5;
 
     double val = (max_size*1.0)/pic_size;
