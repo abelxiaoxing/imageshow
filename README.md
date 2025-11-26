@@ -12,12 +12,10 @@ ImageShow是一个基于Qt5的功能强大的桌面图像处理应用程序，�
 ### 安装
 
 #### Windows
-1. 下载 `ImageShow_x86_64_win.exe`
-2. 双击运行安装程序
-3. 按照向导完成安装
+1. 自行源代码编译
 
 #### Linux
-1. 下载 `ImageShow_x86_64_linux.exe`
+1. 下载 `ImageShow_x86_64_linux.7z`
 2. 解压缩
 ```bash
 7z x ImageShow_x86_64_linux.7z
