@@ -5,7 +5,6 @@
 #include "menu.h"
 #include <QTransform>
 
-QImage image;
 //初始化
 MainWindow::MainWindow(QWidget *parent) :
     QMainWindow(parent),
@@ -17,10 +16,6 @@ MainWindow::MainWindow(QWidget *parent) :
 
     // 加载用户设置（包括上次打开的目录）
     loadSettings();
-
-    // 初始化空图像
-    image = QImage();
-
 
     //初始化
     leftScene = new QGraphicsScene;//类 用于在场景中操作大量的2D图形元素
@@ -599,14 +594,35 @@ void MainWindow::on_doWarm_triggered()
  * ********************************************************************************/
 void MainWindow::on_doSimple_triggered()
 {
-    QPixmap rightImage = rightPixmapItem->pixmap();
+    try {
+        QPixmap rightImage = rightPixmapItem->pixmap();
 
-    //效果处理 像素点处理 调用Algorithm::SimpleSmooth()
-    QImage newImage = Algorithm::SimpleSmooth(rightImage.toImage());
+        // 验证输入图像
+        if (rightImage.isNull()) {
+            QMessageBox::warning(this, tr("警告"), tr("请先加载图像！"));
+            return;
+        }
 
-    rightImage.convertFromImage(newImage);
-    updateRightImage(rightImage);
-    flag=true;
+        //效果处理 像素点处理 调用Algorithm::SimpleSmooth()
+        QImage newImage = Algorithm::SimpleSmooth(rightImage.toImage());
+
+        rightImage.convertFromImage(newImage);
+        updateRightImage(rightImage);
+        flag=true;
+
+    } catch (const AlgorithmException& e) {
+        QMessageBox::critical(this, tr("处理错误"),
+                            tr("平滑处理失败：%1").arg(QString::fromStdString(e.what())));
+        qWarning() << "SimpleSmooth算法异常：" << e.what();
+    } catch (const std::bad_alloc& e) {
+        QMessageBox::critical(this, tr("内存错误"),
+                            tr("内存不足，无法处理图像！"));
+        qCritical() << "内存分配失败：" << e.what();
+    } catch (const std::exception& e) {
+        QMessageBox::critical(this, tr("未知错误"),
+                            tr("处理过程中发生未知错误：%1").arg(QString::fromStdString(e.what())));
+        qCritical() << "未知异常：" << e.what();
+    }
 }
 /**********************************************************************************
  *                                    高斯

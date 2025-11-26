@@ -14,6 +14,10 @@
 #include <QTranslator>
 #include <QSettings>
 
+// C++标准库头文件
+#include <exception>
+#include <stdexcept>
+
 // 项目内部头文件
 #include "menu.h"
 #include "graphicsview.h"

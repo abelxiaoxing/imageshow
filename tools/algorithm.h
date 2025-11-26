@@ -11,10 +11,27 @@
 #include "gaussblur.h"
 
 /**
+ * @brief 图像处理算法异常类
+ *
+ * 统一处理图像处理过程中的各种异常情况
+ */
+class AlgorithmException : public std::runtime_error {
+public:
+    explicit AlgorithmException(const QString& message)
+        : std::runtime_error(message.toStdString()) {}
+
+    explicit AlgorithmException(const char* message)
+        : std::runtime_error(message) {}
+};
+
+/**
  * @brief 图像处理算法命名空间
  *
  * 包含所有图像处理相关的算法函数，采用纯函数式设计，
  * 每个函数接收输入图像并返回处理后的新图像。
+ *
+ * 异常安全：所有函数都保证基本的异常安全性，
+ * 在发生异常时不会泄漏资源。
  */
 namespace Algorithm {
 QImage R_Gain(int delta, QImage origin);

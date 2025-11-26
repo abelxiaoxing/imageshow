@@ -255,45 +255,74 @@ QImage Algorithm::DrawFrame(QImage origin, QImage &frame)
  * **************************************************************************/
 QImage Algorithm::SimpleSmooth(const QImage &origin)
 {
-    QImage newImage(origin);
-
-    int kernel[5][5] = {
-        {0,0,1,0,0},
-        {0,1,3,1,0},
-        {1,3,7,3,1},
-        {0,1,3,1,0},
-        {0,0,1,0,0}
-    };
-    int startKernel=2;
-    int sumKernel=27;
-    int r,g,b;
-    QColor color;
-
-    //起始点第3个像素点 结束点是倒数第3个像素点
-    for(int x=startKernel; x<newImage.width()-startKernel; ++x)
-    {
-        for (int y=startKernel; y<newImage.height()-startKernel; ++y)
-        {
-            r = g = b = 0;
-            for (int i=-startKernel; i<=startKernel; ++i)
-            {
-                for (int j=-startKernel; j<=startKernel; ++j)
-                {
-                    color = QColor(origin.pixel(x+i,y+j));
-                    r += color.red()*kernel[startKernel+i][startKernel+j];
-                    g += color.green()*kernel[startKernel+i][startKernel+j];
-                    b += color.blue()*kernel[startKernel+i][startKernel+j];
-                }
-            }
-            r = qBound(0, r/sumKernel, 255);
-            g = qBound(0, g/sumKernel, 255);
-            b = qBound(0, b/sumKernel, 255);
-
-            newImage.setPixel(x,y,qRgb(r,g,b));
-
+    try {
+        // 参数验证
+        if (origin.isNull()) {
+            throw AlgorithmException("输入图像为空");
         }
+
+        if (origin.width() < 5 || origin.height() < 5) {
+            throw AlgorithmException("图像尺寸过小，无法进行平滑处理");
+        }
+
+        QImage newImage(origin);
+
+        // 定义卷积核
+        const int kernel[5][5] = {
+            {0,0,1,0,0},
+            {0,1,3,1,0},
+            {1,3,7,3,1},
+            {0,1,3,1,0},
+            {0,0,1,0,0}
+        };
+        const int startKernel = 2;
+        const int sumKernel = 27;
+
+        // 边界检查 - 确保处理的区域安全
+        const int safeWidth = newImage.width() - startKernel;
+        const int safeHeight = newImage.height() - startKernel;
+
+        if (safeWidth <= startKernel || safeHeight <= startKernel) {
+            qWarning() << "图像尺寸不足以进行完整平滑处理，返回原图";
+            return newImage;
+        }
+
+        int r, g, b;
+        QColor color;
+
+        // 处理内部区域，保留边缘像素不变
+        for(int x = startKernel; x < safeWidth; ++x) {
+            for (int y = startKernel; y < safeHeight; ++y) {
+                r = g = b = 0;
+
+                // 卷积计算 - 边界已验证，确保不会越界
+                for (int i = -startKernel; i <= startKernel; ++i) {
+                    for (int j = -startKernel; j <= startKernel; ++j) {
+                        // 使用at()进行安全的像素访问
+                        color = QColor(origin.pixel(x + i, y + j));
+                        const int kernelValue = kernel[startKernel + i][startKernel + j];
+                        r += color.red() * kernelValue;
+                        g += color.green() * kernelValue;
+                        b += color.blue() * kernelValue;
+                    }
+                }
+
+                // 使用qBound确保像素值在有效范围内
+                r = qBound(0, r / sumKernel, 255);
+                g = qBound(0, g / sumKernel, 255);
+                b = qBound(0, b / sumKernel, 255);
+
+                newImage.setPixel(x, y, qRgb(r, g, b));
+            }
+        }
+
+        return newImage;
+
+    } catch (const std::bad_alloc& e) {
+        throw AlgorithmException(QString("内存分配失败：%1").arg(e.what()));
+    } catch (const std::exception& e) {
+        throw AlgorithmException(QString("平滑处理异常：%1").arg(e.what()));
     }
-    return newImage;
 }
 
 

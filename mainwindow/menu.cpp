@@ -6,8 +6,6 @@
 #include <QImage>
 #include <QMainWindow>
 
-extern  QImage image;
-
 Menu::Menu(QWidget *parent) :
     QWidget(parent),
     ui(new Ui::Menu)
