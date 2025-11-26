@@ -437,9 +437,9 @@ QImage Algorithm::LaplaceSharpen(const QImage &origin)
             for(int i=-startKernel; i<= startKernel; ++i)
                 for(int j=-startKernel; j<=startKernel; ++j)
                 {
-                    red += QColor(origin.pixel(x+i,y+i)).red()*kernel[startKernel+i][startKernel+j];
-                    green += QColor(origin.pixel(x+i,y+i)).green()*kernel[startKernel+i][startKernel+j];
-                    blue += QColor(origin.pixel(x+i,y+i)).blue()*kernel[startKernel+i][startKernel+j];
+                    red += QColor(origin.pixel(x+i,y+j)).red()*kernel[startKernel+i][startKernel+j];
+                    green += QColor(origin.pixel(x+i,y+j)).green()*kernel[startKernel+i][startKernel+j];
+                    blue += QColor(origin.pixel(x+i,y+j)).blue()*kernel[startKernel+i][startKernel+j];
                 }
             red = qBound(0, red/sumKernel, 255);
             green = qBound(0, green/sumKernel, 255);

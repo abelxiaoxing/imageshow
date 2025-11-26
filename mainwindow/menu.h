@@ -22,6 +22,10 @@ public:
         wi = pW;
     }
 
+signals:
+    void brightnessRequested();
+    void laplaceRequested();
+
 public slots:
     void on_pushButton_luminance_gain_clicked();
 private slots:

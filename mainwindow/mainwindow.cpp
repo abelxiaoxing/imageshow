@@ -57,6 +57,12 @@ MainWindow::MainWindow(QWidget *parent) :
     createToolBar();
     setWindowTitle("Simple Image");
 
+    // 手动连接Menu按钮的信号槽
+    if (Menushow) {
+        connect(Menushow, &Menu::brightnessRequested, this, &MainWindow::on_doBrightness_triggered);
+        connect(Menushow, &Menu::laplaceRequested, this, &MainWindow::on_doLaplace_triggered);
+    }
+
 }
 
 //添加bar
@@ -778,21 +784,14 @@ void MainWindow::on_doBrightness_triggered()
     int delta = QInputDialog::getInt(this,tr("亮度"),"请输入参数(+/-)",0,-1000,1000,10,&isOK);
     if (isOK)
     {
-        if (delta != 100)
-        {
-            QPixmap rightImage = rightPixmapItem->pixmap();
+        QPixmap rightImage = rightPixmapItem->pixmap();
 
-            //效果处理 调整亮度 调用Algorithm::Brightness()
-            QImage newImage = Algorithm::Brightness(delta, rightImage.toImage());
+        //效果处理 调整亮度 调用Algorithm::Brightness()
+        QImage newImage = Algorithm::Brightness(delta, rightImage.toImage());
 
-            rightImage.convertFromImage(newImage);
-            updateRightImage(rightImage);
-            flag=true;
-        }
-        else
-        {
-            return;
-        }
+        rightImage.convertFromImage(newImage);
+        updateRightImage(rightImage);
+        flag=true;
     }
 
 }

@@ -21,7 +21,7 @@ Menu::~Menu()
 
 void Menu::on_pushButton_luminance_gain_clicked()
 {
-    wi->on_doBrightness_triggered();
+    emit brightnessRequested();
 }
 
 void Menu::on_pushButton_R_Gain_clicked()
@@ -41,7 +41,7 @@ void Menu::on_pushButton_light_color_temperature_clicked()
 
 void Menu::on_pushButton_sharpness_clicked()
 {
-    wi->on_doLaplace_triggered();
+    emit laplaceRequested();
 }
 
 void Menu::on_pushButton_gamma_clicked()
