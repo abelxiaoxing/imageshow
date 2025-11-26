@@ -56,58 +56,80 @@ void GaussBlur::GetMatrix()
     }
 }
 
-//程序入口
+//程序入口 - 使用分离卷积优化的高斯模糊
 QImage GaussBlur::StartGauss(const QImage& oldImage)
 {
-    //用原来图像info初始化图像
-    QImage newImage(oldImage.size(), oldImage.format());
-    //三色
-    float sumRed = 0.0f;
-    float sumBlue = 0.0f;
-    float sumGreen = 0.0f;
-    //暂存像素点
-    int _x = 0, _y = 0;
+    // 转换为32位格式以获得更好的性能
+    QImage source = oldImage.convertToFormat(QImage::Format_ARGB32);
+    QImage tempImage(source.size(), QImage::Format_ARGB32);
+    QImage finalImage(source.size(), QImage::Format_ARGB32);
 
-    //遍历每个点
-    for (int i = 0; i < newImage.width(); ++i)
+    int width = source.width();
+    int height = source.height();
+
+    // 第一步：X方向卷积
+    for (int y = 0; y < height; ++y)
     {
-        for (int j = 0; j < newImage.height(); ++j)
-        {
-            /***************************对x方向“宽方向”***************************/
-            sumRed = sumGreen = sumBlue = 0.0f;
-            //对每个点在“宽”方向进行计算
-            for (int k = -halfMatrixSize; k <= halfMatrixSize; ++k)
-            {
-                //将 "点" 左右两边的取出来与 矩阵做*计算
-                //取出需要的点横坐标
-                _x = GetIndex(i + k, newImage.width());
-                //取得这个像素点信息
-                QColor color(oldImage.pixel(_x, j));
-                //计算
-                sumRed += color.red() * gs_matrix[unsigned(k + halfMatrixSize)];
-                sumBlue += color.blue() * gs_matrix[unsigned(k + halfMatrixSize)];
-                sumGreen += color.green() * gs_matrix[unsigned(k + halfMatrixSize)];
-            }
-            //赋值
-            QRgb finalColor = qRgb(static_cast<int>(sumRed), static_cast<int>(sumGreen), static_cast<int>(sumBlue));
-            newImage.setPixel(i, j, finalColor);
+        const QRgb* sourceLine = reinterpret_cast<const QRgb*>(source.scanLine(y));
+        QRgb* tempLine = reinterpret_cast<QRgb*>(tempImage.scanLine(y));
 
-            /***************************对y方向“长方向”***************************/
-            sumRed = sumGreen = sumBlue = 0.0f;
+        for (int x = 0; x < width; ++x)
+        {
+            float sumRed = 0.0f, sumGreen = 0.0f, sumBlue = 0.0f, sumAlpha = 0.0f;
+
             for (int k = -halfMatrixSize; k <= halfMatrixSize; ++k)
             {
-                _y = GetIndex(j + k, newImage.height());
-                QColor color(oldImage.pixel(i, _y));
-                sumRed += color.red() * gs_matrix[unsigned(k + halfMatrixSize)];
-                sumBlue += color.blue() * gs_matrix[unsigned(k + halfMatrixSize)];
-                sumGreen += color.green() * gs_matrix[unsigned(k + halfMatrixSize)];
+                int pixelX = GetIndex(x + k, width);
+                QRgb pixel = sourceLine[pixelX];
+                float weight = gs_matrix[unsigned(k + halfMatrixSize)];
+
+                sumRed += qRed(pixel) * weight;
+                sumGreen += qGreen(pixel) * weight;
+                sumBlue += qBlue(pixel) * weight;
+                sumAlpha += qAlpha(pixel) * weight;
             }
-            finalColor = qRgb(static_cast<int>(sumRed), static_cast<int>(sumGreen), static_cast<int>(sumBlue));
-            newImage.setPixel(i, j, finalColor);
+
+            tempLine[x] = qRgba(
+                static_cast<int>(qBound(0.0f, sumRed, 255.0f)),
+                static_cast<int>(qBound(0.0f, sumGreen, 255.0f)),
+                static_cast<int>(qBound(0.0f, sumBlue, 255.0f)),
+                static_cast<int>(qBound(0.0f, sumAlpha, 255.0f))
+            );
         }
     }
 
-    return newImage;
+    // 第二步：Y方向卷积（使用第一步的结果）
+    for (int y = 0; y < height; ++y)
+    {
+        QRgb* finalLine = reinterpret_cast<QRgb*>(finalImage.scanLine(y));
+
+        for (int x = 0; x < width; ++x)
+        {
+            float sumRed = 0.0f, sumGreen = 0.0f, sumBlue = 0.0f, sumAlpha = 0.0f;
+
+            for (int k = -halfMatrixSize; k <= halfMatrixSize; ++k)
+            {
+                int pixelY = GetIndex(y + k, height);
+                const QRgb* tempLine = reinterpret_cast<const QRgb*>(tempImage.scanLine(pixelY));
+                QRgb pixel = tempLine[x];
+                float weight = gs_matrix[unsigned(k + halfMatrixSize)];
+
+                sumRed += qRed(pixel) * weight;
+                sumGreen += qGreen(pixel) * weight;
+                sumBlue += qBlue(pixel) * weight;
+                sumAlpha += qAlpha(pixel) * weight;
+            }
+
+            finalLine[x] = qRgba(
+                static_cast<int>(qBound(0.0f, sumRed, 255.0f)),
+                static_cast<int>(qBound(0.0f, sumGreen, 255.0f)),
+                static_cast<int>(qBound(0.0f, sumBlue, 255.0f)),
+                static_cast<int>(qBound(0.0f, sumAlpha, 255.0f))
+            );
+        }
+    }
+
+    return finalImage;
 }
 
 
