@@ -2,12 +2,21 @@
 #include <QDebug>
 #include<iostream>
 #include <memory>
-/*
- *https://blog.csdn.net/liang19890820/article/details/52935118
+/**
+ * @brief 中值滤波算法实现
+ *
+ * 中值滤波是一种非线性数字滤波技术，用于去除图像中的椒盐噪声。
+ * 算法原理：用像素点邻域灰度值的中值代替该像素点的灰度值，
+ * 让周围的像素值接近真实值，从而消除孤立的噪声点。
  */
 
 MedianFilter* MedianFilter::StaticThis = nullptr;
-//用于信号和槽的处理
+/**
+ * @brief 构造函数，初始化中值滤波对象
+ * @param parent 父对象指针
+ *
+ * 初始化信号槽连接，设置进度对话框和异步处理监控器
+ */
 MedianFilter::MedianFilter(QObject *parent) : QObject(parent)
 {
     StaticThis = this;
@@ -19,7 +28,7 @@ MedianFilter::MedianFilter(QObject *parent) : QObject(parent)
         futureWatcher = new QFutureWatcher<void>(this);
         progressDialog = new QProgressDialog(nullptr);
 
-        //sender signal receiver method - 使用Qt::UniqueConnection防止重复连接
+        // 使用Qt::UniqueConnection防止重复连接信号槽
         bool connected1 = connect(futureWatcher, SIGNAL(progressValueChanged(int)), progressDialog, SLOT(setValue(int)), Qt::UniqueConnection);
         bool connected2 = connect(futureWatcher, SIGNAL(progressRangeChanged(int,int)), progressDialog, SLOT(setRange(int,int)), Qt::UniqueConnection);
         bool connected3 = connect(progressDialog, SIGNAL(canceled()), this, SLOT(cancelMedianFilter()), Qt::UniqueConnection);

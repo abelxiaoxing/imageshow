@@ -1,23 +1,38 @@
 ﻿#include "algorithm.h"
 #include "medianfilter.h"
-/*
- * 参考文献:
- * https://blog.csdn.net/Aidam_Bo/article/details/84391558
- * https://www.cnblogs.com/kekec/p/3643578.html
- * https://blog.csdn.net/bagboy_taobao_com/article/details/5574159
- * https://blog.csdn.net/chen134225/article/details/80874367
+/**
+ * @brief 图像处理算法集合
+ *
+ * 本文件包含SimpleImage应用程序的核心图像处理算法实现。
+ * 采用纯函数式设计，每个算法都是独立的纯函数，便于测试和维护。
+ *
+ * 算法分类：
+ * - 基础图像编辑：颜色调节、亮度、对比度等
+ * - 几何变换：翻转、缩放、旋转等
+ * - 滤波处理：高斯模糊、中值滤波、锐化等
+ * - 形态学操作：二值化、腐蚀、膨胀、开闭运算等
+ *
+ * 所有算法都遵循异常安全原则，确保在发生异常时不会泄漏资源。
  */
 
-/**********************************************************************************
- *                                    红色增益
- * ********************************************************************************/
+/**
+ * @brief 红色增益调节
+ * @param delta 增益值（-255到255）
+ * @param origin 原始图像
+ * @return 处理后的图像
+ *
+ * 算法原理：
+ * - 增加红色和绿色通道值（模拟黄色效果）
+ * - 保持蓝色通道不变
+ * - 使用qBound确保像素值在有效范围内（0-255）
+ */
 
 QImage Algorithm::R_Gain(int delta, QImage origin)
 {
     QImage newImage(origin.width(), origin.height(),QImage::Format_ARGB32);
 
     QColor oldColor;
-    int r, g, b;
+    int red, green, blue;
 
     for (int i=0; i<newImage.width(); ++i)
     {
@@ -26,28 +41,34 @@ QImage Algorithm::R_Gain(int delta, QImage origin)
             oldColor = QColor(origin.pixel(i,j));
 
             //增加黄色
-            r = oldColor.red() + delta;
-            g = oldColor.green() + delta;
-            b = oldColor.blue();
+            red = oldColor.red() + delta;
+            green = oldColor.green() + delta;
+            blue = oldColor.blue();
 
             //保证在0到255之间
-            r = qBound(0, r, 255);
-            g = qBound(0, g, 255);
-            b = qBound(0, b, 255);
+            red = qBound(0, red, 255);
+            green = qBound(0, green, 255);
+            blue = qBound(0, blue, 255);
 
-            newImage.setPixel(i,j, qRgb(r,g,b));
+            newImage.setPixel(i,j, qRgb(red,green,blue));
         }
     }
     return newImage;
 }
 
 
-/*****************************************************************************
- *                            灰度处理
- * 计算公式:
- * Gray = 0.299*R+0.587*G+0.114*B
- * 也可以直接使用qGray(origin.pixel(i,j))->使用公式:(r*11+g*16+b*5)/32
- * **************************************************************************/
+/**
+ * @brief 灰度转换
+ * @param origin 原始图像
+ * @return 灰度图像
+ *
+ * 算法原理：
+ * - 使用标准灰度转换公式：Gray = 0.299*red + 0.587*green + 0.114*blue
+ * - 该公式基于人眼对不同颜色的敏感度权重
+ * - 也可使用Qt内置函数qGray()，其公式为：(red*11 + green*16 + blue*5)/32
+ *
+ * 注意：灰度转换会丢失彩色信息，仅保留亮度信息
+ */
 QImage Algorithm::GreyScale(QImage origin)
 {
     //以原图的大小生成一张图片
@@ -68,18 +89,25 @@ QImage Algorithm::GreyScale(QImage origin)
     return newImage;
 }
 
-/*****************************************************************************
- *                              暖色调
- * 公式:
- * 增加黄色=红色R+delta && 绿色G+delta
- * 并保证在[0,255]范围
- * **************************************************************************/
+/**
+ * @brief 暖色调效果
+ * @param delta 色调调节值（-255到255）
+ * @param origin 原始图像
+ * @return 暖色调处理后的图像
+ *
+ * 算法原理：
+ * - 同时增加红色和绿色通道值，产生黄色调效果
+ * - 保持蓝色通道不变
+ * - 使用qBound确保像素值在有效范围内（0-255）
+ *
+ * 应用场景：模拟日出、日落时的温暖光线效果
+ */
 QImage Algorithm::Warm(int delta, QImage origin)
 {
     QImage newImage(origin.width(), origin.height(),QImage::Format_ARGB32);
 
     QColor oldColor;
-    int r, g, b;
+    int red, green, blue;
 
     for (int i=0; i<newImage.width(); ++i)
     {
@@ -88,31 +116,40 @@ QImage Algorithm::Warm(int delta, QImage origin)
             oldColor = QColor(origin.pixel(i,j));
 
             //增加黄色
-            r = oldColor.red() + delta;
-            g = oldColor.green() + delta;
-            b = oldColor.blue();
+            red = oldColor.red() + delta;
+            green = oldColor.green() + delta;
+            blue = oldColor.blue();
 
             //保证在0到255之间
-            r = qBound(0, r, 255);
-            g = qBound(0, g, 255);
-            b = qBound(0, b, 255);
+            red = qBound(0, red, 255);
+            green = qBound(0, green, 255);
+            blue = qBound(0, blue, 255);
 
-            newImage.setPixel(i,j, qRgb(r,g,b));
+            newImage.setPixel(i,j, qRgb(red,green,blue));
         }
     }
     return newImage;
 }
 
-/*****************************************************************************
- *                           冷色调
- * 同理暖色调，但是更改成相反
- * **************************************************************************/
+/**
+ * @brief 冷色调效果
+ * @param delta 色调调节值（-255到255）
+ * @param origin 原始图像
+ * @return 冷色调处理后的图像
+ *
+ * 算法原理：
+ * - 增加蓝色通道值，产生冷色调效果
+ * - 保持红色和绿色通道不变
+ * - 使用qBound确保像素值在有效范围内（0-255）
+ *
+ * 应用场景：模拟月光、阴天等冷色调环境
+ */
 QImage Algorithm::Cool(int delta, QImage origin)
 {
     QImage newImage(origin.width(), origin.height(),QImage::Format_ARGB32);
 
     QColor oldColor;
-    int r, g, b;
+    int red, green, blue;
 
     for (int  i=0; i<newImage.width(); ++i)
     {
@@ -120,13 +157,13 @@ QImage Algorithm::Cool(int delta, QImage origin)
         {
             oldColor = QColor(origin.pixel(i,j));
 
-            r = oldColor.red();
-            g = oldColor.green();
-            b = oldColor.blue() + delta;
+            red = oldColor.red();
+            green = oldColor.green();
+            blue = oldColor.blue() + delta;
 
-            b = qBound(0, b, 255);
+            blue = qBound(0, blue, 255);
 
-            newImage.setPixel(i,j, qRgb(r,g,b));
+            newImage.setPixel(i,j, qRgb(red,green,blue));
         }
     }
     return newImage;
@@ -134,16 +171,25 @@ QImage Algorithm::Cool(int delta, QImage origin)
 
 
 
-/*****************************************************************************
- *                                亮度
- * 冷热一起调
- * **************************************************************************/
+/**
+ * @brief 亮度调节
+ * @param delta 亮度调节值（-255到255）
+ * @param origin 原始图像
+ * @return 亮度调节后的图像
+ *
+ * 算法原理：
+ * - 同时增加或减少RGB三个通道的值
+ * - 正值增加亮度，负值降低亮度
+ * - 使用qBound确保像素值在有效范围内（0-255）
+ *
+ * 应用场景：整体调整图像明暗程度
+ */
 QImage Algorithm::Brightness(int delta, QImage origin)
 {
     QImage newImage(origin.width(), origin.height(),QImage::Format_ARGB32);
 
     QColor oldColor;
-    int r, g, b;
+    int red, green, blue;
 
     for (int i=0; i<newImage.width(); ++i)
     {
@@ -151,15 +197,15 @@ QImage Algorithm::Brightness(int delta, QImage origin)
         {
             oldColor = QColor(origin.pixel(i,j));
 
-            r = oldColor.red() + delta;
-            g = oldColor.green() + delta;
-            b = oldColor.blue() + delta;
+            red = oldColor.red() + delta;
+            green = oldColor.green() + delta;
+            blue = oldColor.blue() + delta;
 
-            r = qBound(0, r, 255);
-            g = qBound(0, g, 255);
-            b = qBound(0, b, 255);
+            red = qBound(0, red, 255);
+            green = qBound(0, green, 255);
+            blue = qBound(0, blue, 255);
 
-            newImage.setPixel(i,j, qRgb(r,g,b));
+            newImage.setPixel(i,j, qRgb(red,green,blue));
         }
     }
     return newImage;
@@ -175,19 +221,19 @@ QImage Algorithm::Horizontal(const QImage &origin)
     QImage newImage(QSize(origin.width(), origin.height()),QImage::Format_ARGB32);
 
     QColor tmpColor;
-    int r, g, b;
+    int red, green, blue;
     for (int i=0; i<newImage.width(); ++i)
     {
         for (int j=0; j<newImage.height(); ++j)
         {
             tmpColor = QColor(origin.pixel(i, j));
 
-            r = tmpColor.red();
-            g = tmpColor.green();
-            b = tmpColor.blue();
+            red = tmpColor.red();
+            green = tmpColor.green();
+            blue = tmpColor.blue();
 
             //左右置换
-            newImage.setPixel(newImage.width()-i-1,j, qRgb(r,g,b));
+            newImage.setPixel(newImage.width()-i-1,j, qRgb(red,green,blue));
         }
     }
     return newImage;
@@ -201,17 +247,17 @@ QImage Algorithm::Vertical(const QImage &origin)
 {
     QImage newImage(QSize(origin.width(), origin.height()),QImage::Format_ARGB32);
     QColor tmpColor;
-    int r, g, b;
+    int red, green, blue;
     for (int i=0; i<newImage.width(); ++i)
     {
         for (int j=0; j<newImage.height(); ++j)
         {
             tmpColor = QColor(origin.pixel(i, j));
-            r = tmpColor.red();
-            g = tmpColor.green();
-            b = tmpColor.blue();
+            red = tmpColor.red();
+            green = tmpColor.green();
+            blue = tmpColor.blue();
 
-            newImage.setPixel(i, newImage.height()-j-1, qRgb(r,g,b));
+            newImage.setPixel(i, newImage.height()-j-1, qRgb(red,green,blue));
         }
     }
     return newImage;
@@ -251,7 +297,7 @@ QImage Algorithm::DrawFrame(QImage origin, QImage &frame)
  *Kenel = 0 2 0
  *        2 5 2
  *        0 2 0
- * r = ( (102*2) + (150*2) + (200*5) + (77*2) + (210*2) ) / (2+2+5+2+2) = 159
+ * red = ( (102*2) + (150*2) + (200*5) + (77*2) + (210*2) ) / (2+2+5+2+2) = 159
  * **************************************************************************/
 QImage Algorithm::SimpleSmooth(const QImage &origin)
 {
@@ -287,13 +333,13 @@ QImage Algorithm::SimpleSmooth(const QImage &origin)
             return newImage;
         }
 
-        int r, g, b;
+        int red, green, blue;
         QColor color;
 
         // 处理内部区域，保留边缘像素不变
         for(int x = startKernel; x < safeWidth; ++x) {
             for (int y = startKernel; y < safeHeight; ++y) {
-                r = g = b = 0;
+                red = green = blue = 0;
 
                 // 卷积计算 - 边界已验证，确保不会越界
                 for (int i = -startKernel; i <= startKernel; ++i) {
@@ -301,18 +347,18 @@ QImage Algorithm::SimpleSmooth(const QImage &origin)
                         // 使用at()进行安全的像素访问
                         color = QColor(origin.pixel(x + i, y + j));
                         const int kernelValue = kernel[startKernel + i][startKernel + j];
-                        r += color.red() * kernelValue;
-                        g += color.green() * kernelValue;
-                        b += color.blue() * kernelValue;
+                        red += color.red() * kernelValue;
+                        green += color.green() * kernelValue;
+                        blue += color.blue() * kernelValue;
                     }
                 }
 
                 // 使用qBound确保像素值在有效范围内
-                r = qBound(0, r / sumKernel, 255);
-                g = qBound(0, g / sumKernel, 255);
-                b = qBound(0, b / sumKernel, 255);
+                red = qBound(0, red / sumKernel, 255);
+                green = qBound(0, green / sumKernel, 255);
+                blue = qBound(0, blue / sumKernel, 255);
 
-                newImage.setPixel(x, y, qRgb(r, g, b));
+                newImage.setPixel(x, y, qRgb(red, green, blue));
             }
         }
 
@@ -378,7 +424,7 @@ QImage Algorithm::LaplaceSharpen(const QImage &origin)
         {-1,5,-1},
         {0,-1, 0}
     };
-    int r, g, b;
+    int red, green, blue;
     int startKernel=1;
     int sumKernel=1;
     //接下来类似于简单平滑处理
@@ -386,20 +432,20 @@ QImage Algorithm::LaplaceSharpen(const QImage &origin)
     {
         for(int y=startKernel; y<height-startKernel; ++y)
         {
-            r=g=b=0;
+            red=green=blue=0;
             //对周围像素处理
             for(int i=-startKernel; i<= startKernel; ++i)
                 for(int j=-startKernel; j<=startKernel; ++j)
                 {
-                    r += QColor(origin.pixel(x+i,y+i)).red()*kernel[startKernel+i][startKernel+j];
-                    g += QColor(origin.pixel(x+i,y+i)).green()*kernel[startKernel+i][startKernel+j];
-                    b += QColor(origin.pixel(x+i,y+i)).blue()*kernel[startKernel+i][startKernel+j];
+                    red += QColor(origin.pixel(x+i,y+i)).red()*kernel[startKernel+i][startKernel+j];
+                    green += QColor(origin.pixel(x+i,y+i)).green()*kernel[startKernel+i][startKernel+j];
+                    blue += QColor(origin.pixel(x+i,y+i)).blue()*kernel[startKernel+i][startKernel+j];
                 }
-            r = qBound(0, r/sumKernel, 255);
-            g = qBound(0, g/sumKernel, 255);
-            b = qBound(0, b/sumKernel, 255);
+            red = qBound(0, red/sumKernel, 255);
+            green = qBound(0, green/sumKernel, 255);
+            blue = qBound(0, blue/sumKernel, 255);
 
-            newImage.setPixel(x,y, qRgb(r, g, b));
+            newImage.setPixel(x,y, qRgb(red, green, blue));
         }
     }
     return newImage;
