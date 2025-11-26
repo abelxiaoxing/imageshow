@@ -11,11 +11,11 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>ImageQt</string>
+   <string>imageshow</string>
   </property>
   <property name="windowIcon">
    <iconset resource="../res/ImageDir.qrc">
-    <normaloff>:/img/SimpleImage.svg</normaloff>:/img/SimpleImage.svg</iconset>
+    <normaloff>:/img/imageshow.svg</normaloff>:/img/imageshow.svg</iconset>
   </property>
   <widget class="QWidget" name="centralwidget">
    <layout class="QVBoxLayout" name="verticalLayout_2">

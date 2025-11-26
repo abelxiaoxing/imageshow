@@ -8,13 +8,13 @@ AboutDialog::AboutDialog(QWidget* parent) :
 {
     ui->setupUi(this);
     //设置图片 - 使用栈对象避免内存泄漏
-    QPixmap pixmap(":/img/SimpleImage.svg");
+    QPixmap pixmap(":/img/imageshow.svg");
     pixmap = pixmap.scaled(ui->label_Pic->size(), Qt::KeepAspectRatio);
     ui->label_Pic->setScaledContents(true);
     ui->label_Pic->setPixmap(pixmap);
     //设置字
     QFont font("Microsoft YaHei", 16, 75);
-    ui->label_Text->setText("Simple Image");
+    ui->label_Text->setText("imageshow");
     ui->label_Text->setFont(font);
     ui->label_Text->setAlignment(Qt::AlignHCenter);
     ui->label_Text->setStyleSheet("color:#12BCFB;");

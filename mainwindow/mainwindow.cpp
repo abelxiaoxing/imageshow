@@ -894,7 +894,7 @@ QString MainWindow::getUserPath()
  *****************************************************************************/
 void MainWindow::loadSettings()
 {
-    QSettings settings("SimpleImage", "Settings");
+    QSettings settings("imageshow", "Settings");
     lastOpenedDir = settings.value("LastOpenedDir").toString();
 
     // 如果设置为空或是首次启动，使用系统图片目录
@@ -908,7 +908,7 @@ void MainWindow::loadSettings()
  *****************************************************************************/
 void MainWindow::saveSettings()
 {
-    QSettings settings("SimpleImage", "Settings");
+    QSettings settings("imageshow", "Settings");
     settings.setValue("LastOpenedDir", lastOpenedDir);
 }
 

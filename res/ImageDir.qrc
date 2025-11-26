@@ -1,6 +1,6 @@
 <RCC>
     <qresource prefix="/img">
-		<file>SimpleImage.svg</file>
+		<file>imageshow.svg</file>
 		<file>ButtonHover.png</file>
         <file>ButtonNormal.png</file>
         <file>ButtonPressed.png</file>

@@ -3,7 +3,7 @@ QT += core gui widgets printsupport concurrent
 greaterThan(QT_MAJOR_VERSION, 4): QT += widgets printsupport
 
 # 项目基本信息
-TARGET = SimpleImage
+TARGET = imageshow
 TEMPLATE = app
 
 # C++标准 - 升级到C++14
