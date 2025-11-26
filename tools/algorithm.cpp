@@ -309,16 +309,16 @@ QImage Algorithm::SimpleSmooth(const QImage &origin)
  * 最后 将每个radius的像素点排序，将 中值像素 作为 更新图像素
  * return
  * **************************************************************************/
-QImage Algorithm::MeidaFilter(const QImage &origin, int filterRadius)
+QImage Algorithm::MedianFilter(const QImage &origin, int filterRadius)
 {
     int imageHeight = origin.height();
     int imageWidth = origin.width();
     //一个对象
-    MedianFilter medianFilter;
+    ::MedianFilter medianFilterObj;
     //一维数组
     int* resImageBits = new int[unsigned(imageHeight) * unsigned(imageWidth)];
     //调用applyMedianFilter()
-    medianFilter.applyMedianFilter(reinterpret_cast<int*>(const_cast<uchar*>(origin.bits())), resImageBits, imageHeight, imageWidth, filterRadius);
+    medianFilterObj.applyMedianFilter(reinterpret_cast<int*>(const_cast<uchar*>(origin.bits())), resImageBits, imageHeight, imageWidth, filterRadius);
     //
     QImage destImage(reinterpret_cast<uchar*>(resImageBits), imageWidth, imageHeight, origin.format());
 

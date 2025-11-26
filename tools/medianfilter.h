@@ -1,11 +1,11 @@
-#ifndef MEDIANFILTER_H
-#define MEDIANFILTER_H
+#ifndef SI_MEDIANFILTER_H
+#define SI_MEDIANFILTER_H
 
 #include <QObject>
 #include <QtConcurrent>
 #include <QProgressDialog>
 
-#define MAX_FILTER_RADIUS 30
+#define SI_MAX_FILTER_RADIUS 30
 
 //用于建立一系列的点
 struct IndexPair{
@@ -43,4 +43,4 @@ private:
     QProgressDialog *progressDialog;
 };
 
-#endif // MEDIANFILTER_H
+#endif // SI_MEDIANFILTER_H

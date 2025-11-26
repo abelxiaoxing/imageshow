@@ -1,8 +1,14 @@
-#ifndef ABOUTDIALOG_H
-#define ABOUTDIALOG_H
+#ifndef SI_ABOUTDIALOG_H
+#define SI_ABOUTDIALOG_H
 
 #include <QDialog>
-#include<QLabel>
+#include <QLabel>
+
+/**
+ * @brief 关于对话框类
+ *
+ * 显示应用程序的基本信息和版本号的对话框。
+ */
 
 namespace Ui {
 class AboutDialog;
@@ -27,4 +33,4 @@ private:
     Ui::AboutDialog *ui;
 };
 
-#endif // ABOUTDIALOG_H
+#endif // SI_ABOUTDIALOG_H

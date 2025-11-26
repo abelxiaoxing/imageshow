@@ -1,7 +1,7 @@
-﻿#ifndef MAINWINDOW_H
-#define MAINWINDOW_H
+﻿#ifndef SI_MAINWINDOW_H
+#define SI_MAINWINDOW_H
 
-#include <menu.h>
+// Qt系统头文件
 #include <QMainWindow>
 #include <QProcess>
 #include <QGraphicsPixmapItem>
@@ -13,16 +13,21 @@
 #include <QStandardPaths>
 #include <QTranslator>
 #include <QSettings>
+
+// 项目内部头文件
+#include "menu.h"
 #include "graphicsview.h"
 #include "../dialog/dialog_gaussblur.h"
 #include "../dialog/aboutdialog.h"
 #include "../tools/algorithm.h"
 #include "../tools/gaussblur.h"
 #include "../tools/medianfilter.h"
-#define WINDOW_TITLE    "Simple Image"
-#define WINDOW_ERROR "Error - Simple Image"
-#define WINDOW_WARNING  "Notice - Simple Image"
-#define WINDOW_ABOUT    "About - Simple Image"
+
+// 宏定义
+#define SI_WINDOW_TITLE    "Simple Image"
+#define SI_WINDOW_ERROR    "Error - Simple Image"
+#define SI_WINDOW_WARNING  "Notice - Simple Image"
+#define SI_WINDOW_ABOUT    "About - Simple Image"
 
 namespace Ui {
 class MainWindow;
@@ -67,7 +72,7 @@ private slots:
     void on_doWarm_triggered();//温
     void on_doSimple_triggered();//简单平滑
     void on_doGauss_triggered();//高斯平滑
-    void on_doMeida_Filter_triggered();//中值滤波
+    void on_doMedianFilter_triggered();//中值滤波
     // void on_doBrightness_triggered();//调整亮度
     void on_doZoom_triggered();         // 缩放
     void on_doHorizontal_triggered();//水平翻转
@@ -117,4 +122,4 @@ private:
     void saveSettings();
 };
 
-#endif // MAINWINDOW_H
+#endif // SI_MAINWINDOW_H

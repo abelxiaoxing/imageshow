@@ -1,10 +1,9 @@
-#ifndef GAUSSBLUR_H
-#define GAUSSBLUR_H
+#ifndef SI_GAUSSBLUR_H
+#define SI_GAUSSBLUR_H
 
 #include <vector>
-
-#include "qcolor.h"
-#include "qimage.h"
+#include <QColor>
+#include <QImage>
 
 using std::vector;
 
@@ -32,4 +31,4 @@ private:
     void GetMatrix();
 };
 
-#endif // GAUSSBLUR_H
+#endif // SI_GAUSSBLUR_H

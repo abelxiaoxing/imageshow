@@ -138,7 +138,7 @@
     <property name="title">
      <string>增强</string>
     </property>
-    <addaction name="doMeida_Filter"/>
+    <addaction name="doMedianFilter"/>
     <addaction name="doLaplace"/>
    </widget>
    <widget class="QMenu" name="menu_ts">
@@ -426,10 +426,10 @@
     <string>高斯模糊</string>
    </property>
   </action>
-  <action name="doMeida_Filter">
+  <action name="doMedianFilter">
    <property name="icon">
     <iconset resource="../res/ImageDir.qrc">
-     <normaloff>:/img/doMeida_Filter.svg</normaloff>:/img/doMeida_Filter.svg</iconset>
+     <normaloff>:/img/doMedianFilter.svg</normaloff>:/img/doMedianFilter.svg</iconset>
    </property>
    <property name="text">
     <string>中值滤波</string>

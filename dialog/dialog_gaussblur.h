@@ -1,7 +1,13 @@
-#ifndef GAUSSIANBLURDIALOG_H
-#define GAUSSIANBLURDIALOG_H
+#ifndef SI_GAUSSIANBLURDIALOG_H
+#define SI_GAUSSIANBLURDIALOG_H
 
 #include <QDialog>
+
+/**
+ * @brief 高斯模糊参数设置对话框
+ *
+ * 提供高斯模糊算法的参数输入界面，包括半径和标准差设置。
+ */
 
 namespace Ui {
 class GaussianBlurDialog;
@@ -18,12 +24,19 @@ public:
 private:
     Ui::GaussianBlurDialog *ui;
 
-//信号
 signals:
-    void sendData(int, double);
-//槽
+    /**
+     * @brief 发送高斯模糊参数信号
+     * @param radius 模糊半径
+     * @param sigma 标准差
+     */
+    void sendData(int radius, double sigma);
+
 private slots:
+    /**
+     * @brief 确认按钮点击槽函数
+     */
     void on_buttonOK_accepted();
 };
 
-#endif // GAUSSIANBLURDIALOG_H
+#endif // SI_GAUSSIANBLURDIALOG_H

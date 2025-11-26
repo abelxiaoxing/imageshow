@@ -1,7 +1,9 @@
-﻿#ifndef MENU_H
-#define MENU_H
+﻿#ifndef SI_MENU_H
+#define SI_MENU_H
+
 #include <QWidget>
 
+// 前向声明
 class MainWindow;
 namespace Ui {
 class Menu;
@@ -11,7 +13,7 @@ class Menu : public QWidget
 {
     Q_OBJECT
 public:
-    explicit Menu(QWidget *parent = 0);
+    explicit Menu(QWidget *parent = nullptr);
     ~Menu();
 
     //主函数调用 将主窗口给到子窗口
@@ -62,4 +64,4 @@ private:
     MainWindow * wi;
 };
 
-#endif // MENU_H
+#endif // SI_MENU_H

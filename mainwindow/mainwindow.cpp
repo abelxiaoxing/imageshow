@@ -91,7 +91,7 @@ void MainWindow::createToolBar()
     ui->toolBar_Special->addAction(ui->doSimple);
     ui->toolBar_Special->addAction(ui->doGauss);
     ui->toolBar_Special->addSeparator();
-    ui->toolBar_Special->addAction(ui->doMeida_Filter);
+    ui->toolBar_Special->addAction(ui->doMedianFilter);
     ui->toolBar_Special->addAction(ui->doLaplace);
 
     ui->toolBar_Cal->addAction(ui->doBinaryzation);
@@ -171,7 +171,7 @@ void MainWindow::setActionStatus(bool status)
     ui->doMovie_frame->setEnabled(status);
     ui->doBinaryzation->setEnabled(status);
     ui->doFlower_frame->setEnabled(status);
-    ui->doMeida_Filter->setEnabled(status);
+    ui->doMedianFilter->setEnabled(status);
     ui->do_adjust_left->setEnabled(status);
     ui->doClassic_frame->setEnabled(status);
     ui->do_adjust_right->setEnabled(status);
@@ -217,7 +217,7 @@ void MainWindow::on_doOpen_triggered()
         QFile file(imagePath);
         //指定打开文件模式
         if (!file.open(QIODevice::ReadOnly)) {
-            QMessageBox::critical(this, tr(WINDOW_ERROR),
+            QMessageBox::critical(this, tr(SI_WINDOW_ERROR),
                                   tr("不能打开这个文件！"));
             return;
         }
@@ -302,7 +302,7 @@ void MainWindow::cleanImage()
         ui->statusBar->addPermanentWidget(Pixel);
     }
     //还原标题
-    this->setWindowTitle(WINDOW_TITLE);
+    this->setWindowTitle(SI_WINDOW_TITLE);
 
     //控件设为不可用
     setActionStatus(false);
@@ -381,7 +381,7 @@ void MainWindow::on_doSave_As_triggered()
     if (!newPath.isEmpty()) {
         QFile file(newPath);
         if (!file.open(QIODevice::WriteOnly)) {
-            QMessageBox::critical(this, tr(WINDOW_ERROR), tr("不能保存这个文件！"));
+            QMessageBox::critical(this, tr(SI_WINDOW_ERROR), tr("不能保存这个文件！"));
             return;
         }
         rightPixmapItem->pixmap().save(newPath);
@@ -583,7 +583,7 @@ void MainWindow::receiveGaussValue(int radius, double sigma)
 /**********************************************************************************
  *                                    中值虑波
  * ********************************************************************************/
-void MainWindow::on_doMeida_Filter_triggered()
+void MainWindow::on_doMedianFilter_triggered()
 {
     //快速创建对话框
     bool isOK;
@@ -592,8 +592,8 @@ void MainWindow::on_doMeida_Filter_triggered()
     {
         QPixmap rightImage = rightPixmapItem->pixmap();
 
-        //效果处理 中值滤波 调用Algorithm::MeidaFilter()
-        QImage newImage = Algorithm::MeidaFilter(rightImage.toImage(), value);
+        //效果处理 中值滤波 调用Algorithm::MedianFilter()
+        QImage newImage = Algorithm::MedianFilter(rightImage.toImage(), value);
 
         rightImage.convertFromImage(newImage);
         updateRightImage(rightImage);
