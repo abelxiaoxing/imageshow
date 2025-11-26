@@ -40,6 +40,16 @@ MainWindow::MainWindow(QWidget *parent) :
     rightScene->setBackgroundBrush(QColor::fromRgb(224,224,224));
     ui->rightGraphicsView->setScene(rightScene);
 
+    // 统一设置左右视图的缩放配置，确保缩放行为一致
+    ui->leftGraphicsView->setTransformationAnchor(QGraphicsView::AnchorUnderMouse);
+    ui->leftGraphicsView->setResizeAnchor(QGraphicsView::AnchorUnderMouse);
+    ui->rightGraphicsView->setTransformationAnchor(QGraphicsView::AnchorUnderMouse);
+    ui->rightGraphicsView->setResizeAnchor(QGraphicsView::AnchorUnderMouse);
+
+    // 设置左右视图同步
+    ui->leftGraphicsView->setSyncView(ui->rightGraphicsView);
+    ui->rightGraphicsView->setSyncView(ui->leftGraphicsView);
+
     //初始化底部statusBar
     ui->statusBar->addPermanentWidget(size);
     ui->statusBar->addPermanentWidget(Pixel);
