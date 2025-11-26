@@ -11,8 +11,6 @@ MainWindow::MainWindow(QWidget *parent) :
     ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
-    Menushow = new Menu();
-    Menushow->getWidget(this);
 
     // 加载用户设置（包括上次打开的目录）
     loadSettings();
@@ -56,12 +54,6 @@ MainWindow::MainWindow(QWidget *parent) :
 
     createToolBar();
     setWindowTitle("Simple Image");
-
-    // 手动连接Menu按钮的信号槽
-    if (Menushow) {
-        connect(Menushow, &Menu::brightnessRequested, this, &MainWindow::on_doBrightness_triggered);
-        connect(Menushow, &Menu::laplaceRequested, this, &MainWindow::on_doLaplace_triggered);
-    }
 
 }
 
@@ -122,13 +114,6 @@ void MainWindow::createToolBar()
 //关闭窗口时
 MainWindow::~MainWindow()
 {
-    // 释放菜单对象
-    if (Menushow)
-    {
-        delete Menushow;
-        Menushow = nullptr;
-    }
-
     // 释放文件信息对象
     if (info)
     {
@@ -1133,11 +1118,3 @@ void MainWindow::changeText(int num)
     }
 }
 
-void MainWindow::on_pushButton_clicked()
-{
-    // Menu *dlg_menu = new Menu();
-    // dlg_menu->setWindowTitle("Menu");
-    // dlg_menu->show();
-
-    Menushow->show();
-}

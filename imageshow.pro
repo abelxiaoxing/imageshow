@@ -22,7 +22,6 @@ HEADERS += \
     dialog/dialog_gaussblur.h \
     mainwindow/mainwindow.h \
     mainwindow/graphicsview.h \
-    mainwindow/menu.h \
     tools/algorithm.h \
     tools/gaussblur.h \
     tools/medianfilter.h
@@ -33,7 +32,6 @@ SOURCES += \
     dialog/dialog_gaussblur.cpp \
     mainwindow/mainwindow.cpp \
     mainwindow/graphicsview.cpp \
-    mainwindow/menu.cpp \
     tools/algorithm.cpp \
     tools/gaussblur.cpp \
     tools/medianfilter.cpp \
@@ -42,7 +40,6 @@ SOURCES += \
 # UI文件
 FORMS += \
     mainwindow/mainwindow.ui \
-    mainwindow/menu.ui \
     dialog/aboutdialog.ui \
     dialog/gaussblurdialog.ui
 

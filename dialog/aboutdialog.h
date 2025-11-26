@@ -2,7 +2,6 @@
 #define SI_ABOUTDIALOG_H
 
 #include <QDialog>
-#include <QLabel>
 
 /**
  * @brief 关于对话框类
@@ -21,13 +20,6 @@ class AboutDialog : public QDialog
 public:
     explicit AboutDialog(QWidget *parent = nullptr);
     ~AboutDialog();
-
-private slots:
-    void on_pushButton_2_clicked();
-
-    void on_pushButton_clicked();
-
-    void on_pushButton_3_clicked();
 
 private:
     Ui::AboutDialog *ui;

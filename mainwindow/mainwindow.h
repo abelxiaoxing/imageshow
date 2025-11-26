@@ -19,7 +19,6 @@
 #include <stdexcept>
 
 // 项目内部头文件
-#include "menu.h"
 #include "graphicsview.h"
 #include "../dialog/dialog_gaussblur.h"
 #include "../dialog/aboutdialog.h"
@@ -54,7 +53,6 @@ public:
     void on_do_B_Gain_triggered();//调整蓝色增益
 
     void changeText(int num);//调用UI函数
-    Menu * Menushow = NULL;//用来保存用户界面实例化对象地址
 
 private slots:
 
@@ -94,8 +92,6 @@ private slots:
     void on_doRotate_triggered();//旋转
     void on_doRotate_left_triggered();//逆时针旋转90度
     void on_doRotate_right_triggered();//顺时针旋转90度
-
-    void on_pushButton_clicked();
 
 private:
 
